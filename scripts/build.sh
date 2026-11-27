@@ -33,7 +33,8 @@ if $with_server; then
 fi
 if $with_ml; then
   "$engine" build --build-arg "FEDORA_VERSION=$fedora" -t "$ml_image" -f Containerfile.ml .
-  "$engine" run --rm "${userns[@]}" --user "$(id -u):$(id -g)" \
+  # JPEG XL's CMake build sizes itself from available CPUs, ignoring Cargo jobs.
+  "$engine" run --rm --cpus "${ML_BUILD_CPUS:-2}" "${userns[@]}" --user "$(id -u):$(id -g)" \
     -v "$PWD:/work:z" -e HOME=/work/.work/home \
     -e "UV_CONCURRENT_BUILDS=${UV_CONCURRENT_BUILDS:-2}" \
     -e "CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2}" "$ml_image" \

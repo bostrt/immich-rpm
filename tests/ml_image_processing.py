@@ -1,5 +1,6 @@
-"""Exercise Immich 3.3.6 helpers with Fedora's OpenCV/NumPy Python packages."""
+"""Exercise Immich helpers with Fedora's OpenCV/NumPy Python packages."""
 import importlib.metadata
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -97,6 +98,16 @@ for dilation in (False, True):
     empty_boxes, empty_scores = processor(np.zeros_like(probs), (64, 96), 0.7)
     assert empty_boxes.shape == (0, 4, 2) and empty_scores.shape == (0,)
 passed('Immich OCR postprocessing: dilation, contours, rectangles, polygon masks and confidence scores')
+
+# Immich 3.4 registers this Pillow plugin when importing its transforms.
+# Fedora 45 builds the extension from source, unlike Fedora 44's wheel.
+jxl = io.BytesIO()
+Image.fromarray(image).save(jxl, format='JXL', lossless=True)
+jxl.seek(0)
+with Image.open(jxl) as decoded:
+    assert decoded.format == 'JXL'
+    np.testing.assert_array_equal(np.asarray(decoded.convert('RGB')), image)
+passed('JPEG XL lossless encoding and decoding through the ML Pillow plugin')
 
 metadata = {}
 for name in ('opencv', 'opencv-python', 'opencv-python-headless'):

@@ -22,12 +22,7 @@ dnf -y --setopt=install_weak_deps=False install \
 
 release_tag=$(rpmspec --define 'dist %{nil}' -q --srpm \
   --qf '%{NAME}-%{VERSION}-%{RELEASE}' immich.spec)
-if tag=$(git describe --tags --exact-match HEAD 2>/dev/null); then
-  if [[ $tag != "$release_tag" ]]; then
-    echo "Tag $tag does not match spec version/release $release_tag." >&2
-    exit 1
-  fi
-fi
+bash .copr/check-server-tag.sh "$release_tag"
 
 export CI=1 NODE_OPTIONS=--max-old-space-size=3072
 bash scripts/container-build.sh --srpm-only

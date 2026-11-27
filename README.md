@@ -6,17 +6,20 @@ and optional machine learning service as native RPMs managed by systemd.
 Podman and Docker are not needed to run them.
 
 These are personal deployment packages, maintained independently of Fedora and
-upstream Immich. The packaged upstream version is **Immich 3.3.6**.
+upstream Immich. The packaged upstream version is **Immich 3.4.0**.
 
 | Package | Includes | Supported COPR targets |
 | --- | --- | --- |
 | `immich` | Server, web UI, core workflow plugin, and reverse-geocoding data | Fedora 44 and 45 x86_64 |
-| `immich-machine-learning` | Optional CPU service for smart search, faces, and OCR | Fedora 44 x86_64 |
+| `immich-machine-learning` | Optional CPU service for smart search, faces, and OCR | Fedora 44 and 45 x86_64 |
 
-Fedora 43 is not supported. Fedora 45 machine learning is available as a
-[local build](DEVELOPMENT.md#build-without-installing-build-tools-on-the-host)
-using Fedora's ONNX Runtime package; COPR publication is pending. Until it is
-published, build the ML RPM locally, use an external ML service, or disable ML.
+Fedora 43 is not supported. Fedora 45 machine learning uses Fedora's ONNX
+Runtime package with Python 3.15; Fedora 44 retains a private ONNX Runtime
+environment with Python 3.14.
+
+The 3.4.0 RPM excludes the new FUTO Backups beta integration because its
+dependencies use a noncommercial license. Existing database backup and restore
+features remain available.
 
 - [Install from COPR](#install-from-copr)
 - [Configure Immich](#configuration)
@@ -39,7 +42,7 @@ sudo dnf install immich
 DNF installs the required runtime dependencies, including PostgreSQL with
 pgvector, Valkey, Node.js, and the media tools.
 
-For local machine learning on **Fedora 44**, also install:
+For local machine learning on **Fedora 44 or 45**, also install:
 
 ```bash
 sudo dnf install immich-machine-learning

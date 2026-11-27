@@ -1,0 +1,11 @@
+--- a/server/src/services/database-backup.service.ts
++++ b/server/src/services/database-backup.service.ts
+@@ -215,7 +215,7 @@
+     }
+ 
+     return {
+-      bin: `/usr/lib/postgresql/${databaseMajorVersion}/bin/${bin}`,
++      bin: `/usr/bin/${bin}`,
+       args,
+       databaseUsername,
+       databasePassword,

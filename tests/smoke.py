@@ -1,4 +1,5 @@
 """End-to-end test against the RPMs in a disposable container."""
+import gzip
 import json
 import os
 import subprocess
@@ -43,6 +44,13 @@ def wait_for(label, callback, seconds=180):
 wait_for("server startup and PostgreSQL migrations", lambda: request("/api/server/ping"))
 assert b"<html" in request("/").lower()
 print("PASS: web UI", flush=True)
+manifest = json.loads(Path('/usr/share/immich/www/.csp.json').read_text())
+with urllib.request.urlopen(BASE + '/', timeout=30) as response:
+    csp = response.headers['Content-Security-Policy']
+assert manifest['script-src'] and csp
+assert all(value in csp for values in manifest.values() for value in values)
+print('PASS: web UI inline CSP hashes are packaged and served', flush=True)
+assert request('/api/server/features')['backups'] is False
 expected_version = subprocess.check_output(["rpm", "-q", "--qf", "%{VERSION}", "immich"], text=True).split(".")
 actual_version = request("/api/server/version")
 assert [actual_version[key] for key in ("major", "minor", "patch")] == list(map(int, expected_version))
@@ -91,3 +99,11 @@ detail = wait_for("ExifTool metadata extraction", lambda: request(f"/api/assets/
 assert detail["exifImageWidth"] == 128
 assert detail["exifImageHeight"] == 128
 print("PASS: metadata dimensions", flush=True)
+
+# The COPR build excludes FUTO Backups but keeps PostgreSQL backup support.
+request('/api/jobs', {'name': 'backup-database'}, token=token)
+backups = wait_for('database backup job', lambda: request('/api/admin/database-backups', token=token)['backups'])
+backup = next(backup for backup in backups if backup['filename'].endswith('.sql.gz'))
+dump = gzip.decompress(request('/api/admin/database-backups/' + backup['filename'], token=token))
+assert b'PostgreSQL database dump' in dump
+print('PASS: database backups remain available without FUTO Backups', flush=True)

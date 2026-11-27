@@ -1,6 +1,10 @@
 Immich is licensed under AGPL-3.0-only. Its license is installed under
 /usr/share/licenses/immich/. Bundled modules retain their upstream license files.
 
+The Fedora RPM removes the FUTO Backups beta integration and its Source First
+licensed dependencies. Immich's existing PostgreSQL backup and restore support
+is retained. The dependency lockfile also pins Sharp for Fedora's system libvips.
+
 Reverse-geocoding data is provided by GeoNames (https://www.geonames.org/),
 licensed under Creative Commons Attribution 4.0:
 https://creativecommons.org/licenses/by/4.0/

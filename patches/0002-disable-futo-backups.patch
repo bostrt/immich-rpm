@@ -1,0 +1,2054 @@
+--- a/e2e/package.json
++++ b/e2e/package.json
+@@ -23,7 +23,6 @@
+   "license": "GNU Affero General Public License version 3",
+   "devDependencies": {
+     "@eslint/js": "^10.0.0",
+-    "@futo-org/backups-orchestrator-ui": "1.14.0",
+     "@immich/cli": "workspace:*",
+     "@immich/e2e-auth-server": "workspace:*",
+     "@immich/sdk": "workspace:*",
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -267,9 +267,6 @@
+       '@eslint/js':
+         specifier: ^10.0.0
+         version: 10.0.1(eslint@10.13.0(jiti@2.7.0)(supports-color@8.1.1))
+-      '@futo-org/backups-orchestrator-ui':
+-        specifier: 1.14.0
+-        version: 1.14.0(@immich/ui@0.90.0(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0)))(@lingui/cli@6.10.1(esbuild@0.28.2)(rolldown@1.2.15)(supports-color@8.1.1))(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+       '@immich/cli':
+         specifier: workspace:*
+         version: link:../packages/cli
+@@ -562,9 +559,6 @@
+       '@extism/extism':
+         specifier: 2.0.0-rc13
+         version: 2.0.0-rc13
+-      '@futo-org/backups-orchestrator-api':
+-        specifier: 1.14.0
+-        version: 1.14.0(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)(@nestjs/platform-socket.io@12.2.0)(@nestjs/schedule@12.0.2(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0))(@nestjs/swagger@12.0.3(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)(@typescript/typescript6@6.0.2)(reflect-metadata@0.2.2))(@nestjs/websockets@12.2.0)(kysely@0.29.7)(reflect-metadata@0.2.2)(supports-color@8.1.1)
+       '@immich/plugin-sdk':
+         specifier: workspace:*
+         version: link:../packages/plugin-sdk
+@@ -956,9 +950,6 @@
+       '@formatjs/icu-messageformat-parser':
+         specifier: ^3.0.0
+         version: 3.5.22
+-      '@futo-org/backups-orchestrator-ui':
+-        specifier: 1.14.0
+-        version: 1.14.0(@immich/ui@0.91.1(@sveltejs/kit@3.1.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0))(zod@4.4.3))(@lingui/cli@6.10.1(esbuild@0.28.2)(rolldown@1.2.15)(supports-color@8.1.1))(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+       '@immich/justified-layout-wasm':
+         specifier: ^0.4.3
+         version: 0.4.5
+@@ -2917,40 +2908,6 @@
+     resolution: {integrity: sha512-v0BLa0eqg7ubvVWeNSHVBs8fWH/GJicERZoJaxJ3FE/lj67VSqzoMg9pzfZVOfLMX10y0pGwQAuxoRVVH2patg==}
+     engines: {node: '>=6'}
+ 
+-  '@futo-org/backups-api-client@1.14.0':
+-    resolution: {integrity: sha512-f5Wox5Iif8KL8RD3RyGLFip6JsNTJrOdCcMw2tSMUtUkwxFCoI+Yt8ctWd3/hv+iDrkJ6y/oFJQ8q8XQ/5EVsA==}
+-
+-  '@futo-org/backups-orchestrator-api@1.14.0':
+-    resolution: {integrity: sha512-cXtJjEwPWq2d6+7YANLPSt547oEBzKbKmVO+1Y+beMAHQKa8rZF/ZelJ+90EjGwKIjpFgnNzhBf03fnDWh9I5g==}
+-    peerDependencies:
+-      '@electric-sql/pglite': 0.5.12
+-      '@electric-sql/pglite-prepopulatedfs': 0.5.12
+-      '@nestjs/common': ^12.0.0
+-      '@nestjs/core': ^12.0.0
+-      '@nestjs/platform-socket.io': ^12.0.0
+-      '@nestjs/schedule': ^12.0.0
+-      '@nestjs/swagger': ^12.0.0
+-      '@nestjs/websockets': ^12.0.0
+-      kysely: ^0.29.5
+-      kysely-pglite-dialect: ^1.4.0
+-    peerDependenciesMeta:
+-      '@electric-sql/pglite':
+-        optional: true
+-      '@electric-sql/pglite-prepopulatedfs':
+-        optional: true
+-      kysely-pglite-dialect:
+-        optional: true
+-
+-  '@futo-org/backups-orchestrator-ui@1.14.0':
+-    resolution: {integrity: sha512-2O4/n7F2GgncvBPz8IF2Zx+5ueQoah1otxteEKaHOXE9fFo6Y09DPDz7GLjmKGTdN2mS05CM9N3p4YOlzSXiRQ==}
+-    peerDependencies:
+-      '@immich/ui': ^0.90.0
+-      svelte: ^5.0.0
+-
+-  '@futo-org/restic-wrapper@1.7.0':
+-    resolution: {integrity: sha512-z27pVTOZA7h755RcZi7MCcCNh6o9lqmk55lRsAxV2gVWBQWfuPpdWVrpRI5Or3IgbYR4B82t7ICHBgtgcWvYrg==}
+-    engines: {node: '>=20'}
+-
+   '@golevelup/nestjs-discovery@7.0.3':
+     resolution: {integrity: sha512-wBlSxU1wgBS+x4adwgp2qklXKCC9sufn8zrrSJ1WSCEHb48OBMrn0FskU862CFPwyotJaElRrirHTICAOsl1Mg==}
+     peerDependencies:
+@@ -3193,12 +3150,6 @@
+     resolution: {integrity: sha512-RWSHO5UEza6zUrF1vncsbkeTT59MuWlUz6Ys47Dkujb+FqjBOsXnzQb0v8d5g4iTtIfXZzQKTWgvfIMY3GbzrA==}
+     hasBin: true
+ 
+-  '@immich/ui@0.90.0':
+-    resolution: {integrity: sha512-bQY5K1af/m8p66jTZyzGSfUvfzAQZd3+8z+9nMGPb5wojTZODU81s+TSg/zNE93DcXY2++DdRpdf2nrPH1Nbpw==}
+-    peerDependencies:
+-      '@sveltejs/kit': ^2.13.0
+-      svelte: ^5.0.0
+-
+   '@immich/ui@0.91.1':
+     resolution: {integrity: sha512-RIicH0+vQxrfCd4Pm1uVwQhmBM1zHsCmSe9k1OmTPDEe18m8grJ8dTQe0so8cg5CjJfN6riYiT0b2Rqq6+6IOA==}
+     peerDependencies:
+@@ -3576,133 +3527,6 @@
+   '@lezer/lr@1.4.10':
+     resolution: {integrity: sha512-rnCpTIBafOx4mRp43xOxDJbFipJm/c0cia/V5TiGlhmMa+wsSdoGmUN3w5Bqrks/09Q/D4tNAmWaT8p6NRi77A==}
+ 
+-  '@lingui/babel-plugin-extract-messages@6.10.1':
+-    resolution: {integrity: sha512-geg2chO+ahysUT7RdPdOMHNVb2hpM7jDrQpro+IyZKG6NwZ6BlsroxXpJKC27k/Jw1g7uvMBrkw7zOPeGCfi5A==}
+-    engines: {node: '>=22.19.0'}
+-
+-  '@lingui/babel-plugin-lingui-macro@6.10.1':
+-    resolution: {integrity: sha512-AQs7UsweJS+JMb1ySzETHFktdgwmdQaJM7B9WWVvuhJv0BtiI/S/XJcl2Nyh93mvWD3HArIFRWECKnZ0y5lIeQ==}
+-    engines: {node: '>=22.19.0'}
+-    peerDependencies:
+-      '@babel/core': ^7.20.12 || ^8.0.0
+-    peerDependenciesMeta:
+-      '@babel/core':
+-        optional: true
+-
+-  '@lingui/cli@6.10.1':
+-    resolution: {integrity: sha512-C80aWjnGutoPFkw7F995yt3APK32+7X5d36DdyL5MKSrAHf8irBOG2wjy2nhm6gjDWOS0+s6zCTh8HX2HDC+CQ==}
+-    engines: {node: '>=22.19.0'}
+-    hasBin: true
+-    peerDependencies:
+-      esbuild: ^0.28.1
+-      rolldown: ^1.0.0
+-    peerDependenciesMeta:
+-      esbuild:
+-        optional: true
+-      rolldown:
+-        optional: true
+-
+-  '@lingui/conf@6.10.1':
+-    resolution: {integrity: sha512-utgrZY0AUj08dLi/9jSrR0chwBlvPKjGGDCPHR1UHCVZb/EIxskbITiCVITUfVuxp5+FMSPMm0V1lzF1Q86qlg==}
+-    engines: {node: '>=22.19.0'}
+-
+-  '@lingui/core@5.9.5':
+-    resolution: {integrity: sha512-Y+iZq9NqnqZOqHNgPomUFP21KH/zs4oTTizWoz0AKAkBbq9T9yb1DSz/ugtBRjF1YLtKMF9tq28v3thMHANSiQ==}
+-    engines: {node: '>=20.0.0'}
+-    peerDependencies:
+-      '@lingui/babel-plugin-lingui-macro': 5.9.5
+-      babel-plugin-macros: 2 || 3
+-    peerDependenciesMeta:
+-      '@lingui/babel-plugin-lingui-macro':
+-        optional: true
+-      babel-plugin-macros:
+-        optional: true
+-
+-  '@lingui/core@6.10.1':
+-    resolution: {integrity: sha512-s2b2yyXBwNFdKz5r3S9zaGLlJpSTH3+k+q0RGQr/TbjoTDsuTCMbHHT6stTWj377/4p/E3UTOrIy7r7J5jTGUA==}
+-    engines: {node: '>=22.19.0'}
+-    peerDependencies:
+-      babel-plugin-macros: 2 || 3
+-    peerDependenciesMeta:
+-      babel-plugin-macros:
+-        optional: true
+-
+-  '@lingui/format-po@6.10.1':
+-    resolution: {integrity: sha512-C+PjhCV4ERBCTFFymcIpBNfZaQfMcwh97+YENvmqgaUNQ95WcMVV9dk+qV+V+QG4g82a6ZCNbce1zSAxoy7rdw==}
+-    engines: {node: '>=22.19.0'}
+-
+-  '@lingui/message-utils@5.9.5':
+-    resolution: {integrity: sha512-t3dNbjb1dWkvcpXGMXIEyBDO3l4B8J2ColZXi0NTG1ioAj+sDfFxFB8fepVgd3JAk+AwARlOLvF14oS0mAdgpw==}
+-    engines: {node: '>=20.0.0'}
+-
+-  '@lingui/message-utils@6.10.1':
+-    resolution: {integrity: sha512-IzCtKG+wtC0uMFs7pONVAFscHzQN0FjW6RG7DULVJcHaLmH/hOGc7QpGX7Jzm7d8QguDfUM0QmSwFwLkYDmNvQ==}
+-    engines: {node: '>=22.19.0'}
+-
+-  '@lingui/native-tools-android-arm64@0.1.6':
+-    resolution: {integrity: sha512-kAwVqJlKv868dGJOhqXXqHwhI3bOlvdHSZz8rozlEEidvBuw6Srr0Es5hwisLlwybzcTYstjOeVGxmvu3QAV4g==}
+-    engines: {node: '>=22.19.0'}
+-    cpu: [arm64]
+-    os: [android]
+-
+-  '@lingui/native-tools-darwin-arm64@0.1.6':
+-    resolution: {integrity: sha512-0KEoSob+pYS1jyRB+2bJp78L2L2i/VODFIk5Gs8LmKV58xZ+uN8MOhf1dYBBsi6+0tiqPartSCk3WA4i+lKPUQ==}
+-    engines: {node: '>=22.19.0'}
+-    cpu: [arm64]
+-    os: [darwin]
+-
+-  '@lingui/native-tools-darwin-x64@0.1.6':
+-    resolution: {integrity: sha512-e7liIjkzbJ8w3F9PHzZPmpYpeiv7XO4Np9J1tEpUamKYEdYBNt4AKr/UmWAQ7AjxbZSV9N8lj1ulUl3pdFUuaQ==}
+-    engines: {node: '>=22.19.0'}
+-    cpu: [x64]
+-    os: [darwin]
+-
+-  '@lingui/native-tools-linux-arm64-gnu@0.1.6':
+-    resolution: {integrity: sha512-JKu/8CvLsYUiRbRSnuzmrQk24tfuizgnDYlMxE5/awUUrRE+GlpaMP76PhJpkl+tV0v7t6zVe3+I5lbq7LaqVw==}
+-    engines: {node: '>=22.19.0'}
+-    cpu: [arm64]
+-    os: [linux]
+-    libc: [glibc]
+-
+-  '@lingui/native-tools-linux-arm64-musl@0.1.6':
+-    resolution: {integrity: sha512-Aeexf/Ta0nZDZz3cDMAZ95GmFZ2lOxMwf1FK/ShK+U4WcNVSn3aI2KeuOeaLUfot9ZT8AiIIELPV4gO6b/GJgg==}
+-    engines: {node: '>=22.19.0'}
+-    cpu: [arm64]
+-    os: [linux]
+-    libc: [musl]
+-
+-  '@lingui/native-tools-linux-x64-gnu@0.1.6':
+-    resolution: {integrity: sha512-SwX1dLcQE9pVcXwIxSGTE2+zBmaO6NbjD9XPqCiyoO8RFTkUTLjdnRDGHxFlFpIGMlVArQz5mMQ6coyUFl+AiA==}
+-    engines: {node: '>=22.19.0'}
+-    cpu: [x64]
+-    os: [linux]
+-    libc: [glibc]
+-
+-  '@lingui/native-tools-linux-x64-musl@0.1.6':
+-    resolution: {integrity: sha512-aWI8e10I6i7K9BG77LJDHREozx/VT8j8onf0wxd43ACor2S1VwS0ZNlIfpNWQTWovmU/CUliGO/VWQq2jGa+Sg==}
+-    engines: {node: '>=22.19.0'}
+-    cpu: [x64]
+-    os: [linux]
+-    libc: [musl]
+-
+-  '@lingui/native-tools-win32-arm64-msvc@0.1.6':
+-    resolution: {integrity: sha512-M2TZP4gKgLaLbiboXIrY5+8GsaQLHvZ8E6cUFgAuSaBa8AMa73+pZO1eay/St9t8yDh6EL6hOlqN0HedUHMwyQ==}
+-    engines: {node: '>=22.19.0'}
+-    cpu: [arm64]
+-    os: [win32]
+-
+-  '@lingui/native-tools-win32-x64-msvc@0.1.6':
+-    resolution: {integrity: sha512-5KvuSTFtDB8UGHS3Rxd+juYZgc51isQSx0hPukDObre6UxZGuUVCBmJ9YwoGVzXedViiNGmsQvrnCTBbVqI75g==}
+-    engines: {node: '>=22.19.0'}
+-    cpu: [x64]
+-    os: [win32]
+-
+-  '@lingui/native-tools@0.1.6':
+-    resolution: {integrity: sha512-xsn2R9YvWL9WuemM0ivSlXy14ORlfvPYLxFP3kbcFU3Pg5T9aRnmYOTfwszwGnjt4QsORO1mHHZT6k/Wr7V9pA==}
+-    engines: {node: '>=22.19.0'}
+-    peerDependencies:
+-      '@lingui/conf': ^6.0.1
+-
+   '@lukeed/csprng@1.1.0':
+     resolution: {integrity: sha512-Z7C/xXCiGWsg0KuKsHTKJxbWhpI3Vs5GwLfOean7MGyVFGqdRgBbAjOCh6u4bbjPc/8MJ2pZmK/0DLdCbivLDA==}
+     engines: {node: '>=8'}
+@@ -3743,9 +3567,6 @@
+   '@marijn/find-cluster-break@1.0.3':
+     resolution: {integrity: sha512-FY+MKLBoTsLNJF/eLWaOsXGdz6uh3Iu1axjPf6TUq92IYumcTcXWHoS747JARLkcdlJ/Waiaxc5wQfFO8jC6NA==}
+ 
+-  '@material-symbols/svg-400@0.48.2':
+-    resolution: {integrity: sha512-JJXRvRoHhMbrSFQIkiUwjFkCnurH0Yg+cGMCn9xS0PRtLXovIAQCz7NltNn/teQ9VRYmbzZB75Uw6Hx0umu5Bg==}
+-
+   '@mdi/js@7.4.47':
+     resolution: {integrity: sha512-KPnNOtm5i2pMabqZxpUz7iQf+mfrYZyKCZ8QNz85czgEt7cuHcGorWfdzUMWYA0SD+a6Hn4FmJ+YhzzzjkTZrQ==}
+ 
+@@ -3772,12 +3593,6 @@
+ 
+   '@mermaid-js/parser@1.2.0':
+     resolution: {integrity: sha512-oYPyv8A4As1yH5Bx+04iQEQxXuIQDe0GKCNSRgao6z8AM9jixXIfP0vsppRLvGf+nKIOb9/LdpWA4YuJiVvESA==}
+-
+-  '@messageformat/date-skeleton@1.1.0':
+-    resolution: {integrity: sha512-rmGAfB1tIPER+gh3p/RgA+PVeRE/gxuQ2w4snFWPF5xtb5mbWR7Cbw7wCOftcUypbD6HVoxrVdyyghPm3WzP5A==}
+-
+-  '@messageformat/parser@5.2.0':
+-    resolution: {integrity: sha512-sc3hNZ0JtC32GhL5nUgPbh2ilcwji4G+Vmj/vhMd8hZaH//NDOvkfwKK1mFnRWG5h2DpksN8xr/HB5/+vMg3iw==}
+ 
+   '@microsoft/tsdoc@0.17.1':
+     resolution: {integrity: sha512-VHyYyyoH63jFoO3shpw9Zfijk5v/9p/VrClW35z0/q6ooK7sSmxpzOkS4iZPxs3vO4XtBW4H38HRAKkAMIK7DA==}
+@@ -3897,18 +3712,6 @@
+       '@nestjs/websockets':
+         optional: true
+ 
+-  '@nestjs/event-emitter@12.0.1':
+-    resolution: {integrity: sha512-7MbpgNcxUcDlqcYY/qgZm1H7MfK3uGcRsd8lEjj9ZYvI9qTl6kdkkykpxZ6YjBRH3wlZK5dFLAei8h5qpsHzOw==}
+-    engines: {node: '>=20.19.0'}
+-    peerDependencies:
+-      '@nestjs/common': ^11.0.0 || ^12.0.0
+-      '@nestjs/core': ^11.0.0 || ^12.0.0
+-
+-  '@nestjs/jwt@12.0.3':
+-    resolution: {integrity: sha512-Gr/lpj1pu5Lfn8b+6WeZZzj4J+Ggm1d4ImgrYLhiWahpJHoc/hhfQ9h9AAVVQ9vM+VskPrlngMu0RZwBIRsx3g==}
+-    peerDependencies:
+-      '@nestjs/common': ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0
+-
+   '@nestjs/mapped-types@12.0.0':
+     resolution: {integrity: sha512-aX7lxZcqXldtnSr0bgT2ZPQvpTpIwBMW1GMX29o4s3q02vmq6JoTYuPW0GwYXa8BiFMRX7WbGZVDA703pNqOMQ==}
+     engines: {node: '>=20.19.0'}
+@@ -4801,22 +4604,6 @@
+       svelte: ^5.0.0
+       vite: '>=8.0.12'
+ 
+-  '@sveltejs/kit@2.70.3':
+-    resolution: {integrity: sha512-UDvEYuZqAMbfB/oXIoqKvbKcb7YczK5zYrzmsGV1zRJk03jntwp8dXiYoIJotxAndsKvcPFtx9H1GRSKFdSHgg==}
+-    engines: {node: '>=18.13'}
+-    hasBin: true
+-    peerDependencies:
+-      '@opentelemetry/api': ^1.0.0
+-      '@sveltejs/vite-plugin-svelte': ^3.0.0 || ^4.0.0-next.1 || ^5.0.0 || ^6.0.0-next.0 || ^7.0.0
+-      svelte: ^4.0.0 || ^5.0.0-next.0
+-      typescript: ^5.3.3 || ^6.0.0
+-      vite: ^5.0.3 || ^6.0.0 || ^7.0.0-beta.0 || ^8.0.0
+-    peerDependenciesMeta:
+-      '@opentelemetry/api':
+-        optional: true
+-      typescript:
+-        optional: true
+-
+   '@sveltejs/kit@3.1.0':
+     resolution: {integrity: sha512-JTWlq2HQlkqx6vIoxhC0R6sc4WVqbQoRyEmr5YlqKmiYbzY1U3awtSWTmjMLlS056a49AmkQR6rnNANXIE8B0Q==}
+     engines: {node: '>=22.17'}
+@@ -5202,9 +4989,6 @@
+     peerDependencies:
+       '@types/express': '*'
+ 
+-  '@types/cookie@0.6.0':
+-    resolution: {integrity: sha512-4Kh9a6B2bQciAhf7FSuMRRkUWecJgJu9nPnx3yzpsfXX/c50REIqpHY4C82bXP90qrLtXtkDxTZosYO3UpOwlA==}
+-
+   '@types/cookiejar@2.1.5':
+     resolution: {integrity: sha512-he+DHOWReW0nghN24E1WUqM0efK4kI9oTqDm6XmK8ZPe2djZ90BSNdGnIyCLzCPw7/pogPlGbzI2wHGGmi4O/Q==}
+ 
+@@ -6400,10 +6184,6 @@
+     resolution: {integrity: sha512-cU8v/EGSrnH+HnxV2z0J7/blxH8gq7Xh2JFT6Aroax7UohdmiJJlxApMxtKfuI7z68NvvVcmR78k2LbT6efhRg==}
+     engines: {node: '>= 18'}
+ 
+-  better-sqlite3@12.11.1:
+-    resolution: {integrity: sha512-dq9AtApgg5PGFtBzPFSBl3HZQjHok5gaQCM6zh2Yk0aSmDCs1CbnVI8/HgASQkNKsWFpseIO9beg5xxpYhbIfA==}
+-    engines: {node: 20.x || 22.x || 23.x || 24.x || 25.x || 26.x}
+-
+   bidi-js@1.1.0:
+     resolution: {integrity: sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==}
+ 
+@@ -6413,9 +6193,6 @@
+   binary-extensions@2.3.0:
+     resolution: {integrity: sha512-Ceh+7ox5qe7LJuLHoY0feh3pHuUDHAcRUeyL2VYghZwfpkNIy/+8Ocg0a3UuSoYzavmylwuLWQOf3hl0jjMMIw==}
+     engines: {node: '>=8'}
+-
+-  bindings@1.5.0:
+-    resolution: {integrity: sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==}
+ 
+   bits-ui@2.18.1:
+     resolution: {integrity: sha512-KkemzKFH4T3gt3H+P86JcnAWExjByv/6vlwjm/BoCwTPHu03yiCdxbghdJLvFReQTe0acCAiRcKfmixxD6XvlA==}
+@@ -6829,10 +6606,6 @@
+     resolution: {integrity: sha512-/rFeCpNJQbhSZjGVwO9RFV3xPqbnERS8MmIQzCtD/zl6gpJuV/bMLuN92oG3F7d8oDEHHRrujSXNUr8fpjntKw==}
+     engines: {node: '>=18'}
+ 
+-  commander@14.0.3:
+-    resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
+-    engines: {node: '>=20'}
+-
+   commander@15.0.0:
+     resolution: {integrity: sha512-z67u4ZhzCL/Tydu1lJARtEZYWbWaN7oYLHbsuzocr6y4N6WZAagG3RQ4FW61V1/0+jImpj293XfrcYnd1qxtPg==}
+     engines: {node: '>=22.12.0'}
+@@ -6963,17 +6736,9 @@
+     resolution: {integrity: sha512-D76uU73ulSXrD1UXF4KE2TMxVVwhsnCgfAyTg9k8P6KGZjlXKrOLe4dJQKI3Bxi5wjesZoFXJWElNWBjPZMbhg==}
+     engines: {node: '>=6.6.0'}
+ 
+-  cookie@0.6.0:
+-    resolution: {integrity: sha512-U71cyTamuh1CRNCfpGY6to28lxvNwPG4Guz/EVjgf3Jmzv0vlDp1atT9eS5dDjMYHucpHbWns6Lwf3BKz6svdw==}
+-    engines: {node: '>= 0.6'}
+-
+   cookie@0.7.2:
+     resolution: {integrity: sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==}
+     engines: {node: '>= 0.6'}
+-
+-  cookie@1.1.1:
+-    resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
+-    engines: {node: '>=18'}
+ 
+   cookie@2.0.1:
+     resolution: {integrity: sha512-yuToqVvRrj6pfDXREyQAAv8SkAEk/8GS3jQRTiUMm66TVtBYmqQeoEjL2Lmq8Rpo6271vH76InTChTitEAm65w==}
+@@ -7049,16 +6814,9 @@
+     resolution: {integrity: sha512-JfAYMY0LZaWQTuict8PhtF/ksSnq8xefSDmQUnnoqvkPYkU/y3UP0DTWzJKFBz0P1IXsDG8q0vY3zHkoFZOhvw==}
+     engines: {node: '>=18'}
+ 
+-  cron-validate@1.5.3:
+-    resolution: {integrity: sha512-jcu8g/3wZL8OBr4MkEcbeIdLpM8pp5Y6UoOlRktcJG3WjgpifijR0s26Yac7ywR0gC2ABtevOsz5mlD3l3gzwA==}
+-
+   cron@4.4.0:
+     resolution: {integrity: sha512-fkdfq+b+AHI4cKdhZlppHveI/mgz2qpiYxcm+t5E5TsxX7QrLS1VE0+7GENEk9z0EeGPcpSciGv6ez24duWhwQ==}
+     engines: {node: '>=18.x'}
+-
+-  cronstrue@3.38.0:
+-    resolution: {integrity: sha512-i10xR7fS4AH9LKwmt3gYdt/5lSsB2qFGSNfC8aeyYybxo48DCMz+nUrSVI4kUj8yo+SgTbMJqp/BWEem9avlcA==}
+-    hasBin: true
+ 
+   cross-spawn@7.0.6:
+     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+@@ -8020,9 +7778,6 @@
+   estree-util-visit@2.0.0:
+     resolution: {integrity: sha512-m5KgiH85xAhhW8Wta0vShLcUvOsh3LLPI2YVwcbio1l7E09NTLL1EyMZFM1OyWowoH0skScNbhOPl4kcBgzTww==}
+ 
+-  estree-walker-ts@1.1.0:
+-    resolution: {integrity: sha512-qZDD6u86YMB15jps0ZYDE7fxJl2EZsxspagUcLg6K3k/WKRkGGpXM/5kk5a2UvX5+yv6viQ1jYYr1De4IiBx/w==}
+-
+   estree-walker@2.0.2:
+     resolution: {integrity: sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w==}
+ 
+@@ -8051,9 +7806,6 @@
+   event-target-shim@5.0.1:
+     resolution: {integrity: sha512-i/2XbnSz/uxRCU6+NdVJgKWDTM427+MqYbkQzD321DuCQJUqOuJKIA0IM2+W2xtYHdKOmZ4dR6fExsd4SXL+WQ==}
+     engines: {node: '>=6'}
+-
+-  eventemitter2@6.4.9:
+-    resolution: {integrity: sha512-JEPTiaOt9f04oa6NOkc4aH+nVp5I3wEjpHbIPqfgCdD5v5bUzy7xQqwcVO2aDQgOWhI28da57HksMrzK9HlRxg==}
+ 
+   eventemitter3@4.0.7:
+     resolution: {integrity: sha512-8guHBZCwKnFhYdHr2ysuRWErTwhoN2X8XELRlrRwpmfeY2jjuUN4taQMsULKUVo1K4DvZl+0pgfyoysHxvmvEw==}
+@@ -8194,9 +7946,6 @@
+   file-type@22.1.1:
+     resolution: {integrity: sha512-sEB0oStmeLGtpmSAD88RDNuLsvhv4iC3u0lE25CUvfCULvj49xoQ3l3K525Vn+ZzsZ6DOLajQCV6RmhwwhqiJg==}
+     engines: {node: '>=22'}
+-
+-  file-uri-to-path@1.0.0:
+-    resolution: {integrity: sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==}
+ 
+   fill-range@7.1.1:
+     resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
+@@ -9181,18 +8930,10 @@
+   jackspeak@3.4.3:
+     resolution: {integrity: sha512-OGlZQpz2yfahA/Rd1Y8Cd9SIEsqvXkLVoSw/cgwhnhFMDbsQFeZYoJJ7bIZBS9BcamUW96asq/npPWugM+RQBw==}
+ 
+-  jest-get-type@29.6.3:
+-    resolution: {integrity: sha512-zrteXnqYxfQh7l5FHyL38jL39di8H8rHoecLH3JNxH3BwOrBsNeabdap5e0I23lD4HHI8W5VFBZqG4Eaq5LNcw==}
+-    engines: {node: ^14.15.0 || ^16.10.0 || >=18.0.0}
+-
+   jest-util@29.7.0:
+     resolution: {integrity: sha512-z6EbKajIpqGKU56y5KBUgy1dt1ihhQJgWzUlZHArA/+X2ad7Cb5iF+AK1EWVL/Bo7Rz9uurpqw6SiBCefUbCGA==}
+     engines: {node: ^14.15.0 || ^16.10.0 || >=18.0.0}
+ 
+-  jest-validate@29.7.0:
+-    resolution: {integrity: sha512-ZB7wHqaRGVw/9hST/OuFUReG7M8vKeq0/J2egIGLdvjHCmYqGARhzXmtgi+gVeZ5uXFF219aOc3Ls2yLg27tkw==}
+-    engines: {node: ^14.15.0 || ^16.10.0 || >=18.0.0}
+-
+   jest-worker@27.5.1:
+     resolution: {integrity: sha512-7vuh85V5cdDofPyxn58nrPjBktZo0u9x1g8WtjQol+jZDaE+fhN+cIvTj11GndBnMnyfrUOG1sZQxCdjKh+DKg==}
+     engines: {node: '>= 10.13.0'}
+@@ -9222,9 +8963,6 @@
+ 
+   jose@6.2.13:
+     resolution: {integrity: sha512-7TIg10ZE1x82YediN+lcrPNvGMKge9yFHQD+Qho/b8y2adfugU3AsvvHfxV0fzyFllT6l9xCjf4RWY9g/Z9PJQ==}
+-
+-  js-sha256@0.10.1:
+-    resolution: {integrity: sha512-5obBtsz9301ULlsgggLg542s/jqtddfOpV5KJc4hajc9JV8GeY2gZHSVpYBn4nWqAUTJ9v+xwtbJ1mIBgIH5Vw==}
+ 
+   js-tokens@10.0.0:
+     resolution: {integrity: sha512-lM/UBzQmfJRo9ABXbPWemivdCW8V2G8FHaHdypQaIy523snUjog0W71ayWXTjiR+ixeMyVHN2XcpnTd/liPg/Q==}
+@@ -9344,10 +9082,6 @@
+ 
+   kleur@3.0.3:
+     resolution: {integrity: sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==}
+-    engines: {node: '>=6'}
+-
+-  kleur@4.1.5:
+-    resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
+     engines: {node: '>=6'}
+ 
+   known-css-properties@0.37.0:
+@@ -10761,10 +10495,6 @@
+     resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
+     engines: {node: '>=14.19.0'}
+ 
+-  pofile-ts@4.0.3:
+-    resolution: {integrity: sha512-sz1pnjgEfPyZ+QvaeX3NtCmbYnEvG01LZRLoN/uXoLtPZtxCIH5IctL7yXXc0fFyk/fqV6K8g3hlNfr6IJwupA==}
+-    engines: {node: '>=20'}
+-
+   point-in-polygon-hao@1.2.4:
+     resolution: {integrity: sha512-x2pcvXeqhRHlNRdhLs/tgFapAbSSe86wa/eqmj1G6pWftbEs5aVRJhRGM6FYSUERKu0PjekJzMq0gsI2XyiclQ==}
+ 
+@@ -11317,10 +11047,6 @@
+   pretty-error@4.0.0:
+     resolution: {integrity: sha512-AoJ5YMAcXKYxKhuJGdcvse+Voc6v1RgnsR3nWcYU7q4t6z0Q6T86sv5Zq8VIRbOWWFpvdGE83LtdSMNd+6Y0xw==}
+ 
+-  pretty-format@29.7.0:
+-    resolution: {integrity: sha512-Pdlw/oPxN+aXdmM9R00JVC9WVFoCLTKJvDVLgmJ+qAffBMxsV85l/Lu7sNx4zSzPyoL2euImuEwHhOXdEgNFZQ==}
+-    engines: {node: ^14.15.0 || ^16.10.0 || >=18.0.0}
+-
+   pretty-format@30.5.1:
+     resolution: {integrity: sha512-byhRAPguVKMQIj4kjJwJ5lAskVhfuiSdiYl/aLTWpgkGEmic2jYhJh1yE9ih8Ox44Xg9ccCT11/S6QrzSJuNrg==}
+     engines: {node: ^18.14.0 || ^20.0.0 || ^22.0.0 || >=24.0.0}
+@@ -11363,9 +11089,6 @@
+     resolution: {integrity: sha512-WPn+h9RGEExOKdu4bsF4HksG/uzd3cFq3MFtq8PsFeExPse5Ha/VOjQNyHhjboBFwGXGev6muJYTSPAOkROq2g==}
+     engines: {node: '>=18'}
+ 
+-  property-expr@2.0.6:
+-    resolution: {integrity: sha512-SVtmxhRE/CGkn3eZY1T6pC8Nln6Fr/lu1mKSgRud0eC73whjGfoAogbn78LkD8aFL0zz3bAFerKSnOl7NlErBA==}
+-
+   property-information@5.6.0:
+     resolution: {integrity: sha512-YUHSPk+A30YPv+0Qf8i9Mbfe/C0hdPXk1s1jPVToV8pk8BQtpw10ct89Eo7OWkutrwqvT0eicAxlOg3dOAu8JA==}
+ 
+@@ -11385,11 +11108,6 @@
+   proxy-addr@2.0.8:
+     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
+     engines: {node: '>= 0.10'}
+-
+-  pseudolocale@3.1.0:
+-    resolution: {integrity: sha512-jBidehQu5WO8zbFUod0ETJYoVPxZ0ixsdI9B8ilkE0eA+YTydxHA7ujNdU4YhTexD5yH5Griv9r5CuXx+nwFUA==}
+-    engines: {node: '>=24.0.0'}
+-    hasBin: true
+ 
+   pump@3.0.4:
+     resolution: {integrity: sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==}
+@@ -11955,9 +11673,6 @@
+   set-blocking@2.0.0:
+     resolution: {integrity: sha512-KiKBS8AnWGEyLzofFfmvKwpdPzqiy16LvQfK3yv/fVH7Bj13/wl3JSR1J+rfgRE9q7xUJK4qvgS8raSOeLUehw==}
+ 
+-  set-cookie-parser@3.2.2:
+-    resolution: {integrity: sha512-df017qMeYuXo4emL09nlyMpi2i2MtEIKS/6jtXH3vmjFgIRsOi852/5RmhJ4EkvN3ZF8jXadM/EkTPXgc8yPIw==}
+-
+   set-function-length@1.2.2:
+     resolution: {integrity: sha512-pgRc4hJ4/sNjWCSS9AmnS40x3bNMDTknHgL5UaMBTMyJnU90EgWh1Rz+MC9eFu4BuN/UwZjKQuY/1v3rM7HMfg==}
+     engines: {node: '>= 0.4'}
+@@ -12356,13 +12071,6 @@
+ 
+   svelte-highlight@7.11.0:
+     resolution: {integrity: sha512-0C8qDLIc825IWRyLqj9XNu762mV4hXtkKhnY8tyXreyakIyRYYUfgxJUwulFQa4mSQ/kra+jJDvKeoem8T4xYA==}
+-
+-  svelte-i18n-lingui@0.2.2:
+-    resolution: {integrity: sha512-HxVsn56T4qt6ScNhaMBvkSv1Wy962NZUXjmXe7SnHZzXrkHgK2Is6zwa3knaXP5u2t/mSf/cTemOcEFTBBpnww==}
+-    peerDependencies:
+-      '@lingui/cli': '>=4'
+-      '@lingui/core': '>=4'
+-      svelte: '>=4'
+ 
+   svelte-i18n@4.0.1:
+     resolution: {integrity: sha512-jaykGlGT5PUaaq04JWbJREvivlCnALtT+m87Kbm0fxyYHynkQaxQMnIKHLm2WeIuBRoljzwgyvz0Z6/CMwfdmQ==}
+@@ -12610,9 +12318,6 @@
+     resolution: {integrity: sha512-wFH7+SEAcKfJpfLPkrgMPvvwnEtj8W4IurvEyrKsDleXnKLCDw71w8jltvfLa8Rm4qQxxT4jmDBYbJG/z7qoww==}
+     engines: {node: '>=0.12'}
+ 
+-  tiny-case@1.0.3:
+-    resolution: {integrity: sha512-Eet/eeMhkO6TX8mnUteS9zgPbUMQa4I6Kkp5ORiBD5476/m+PIRiumP5tmh5ioJpH7k51Kehawy2UDfsnxxY8Q==}
+-
+   tiny-glob@0.2.9:
+     resolution: {integrity: sha512-g/55ssRPUjShh+xkfx9UPDXqhckHEsHr4Vd9zX55oSdGZc/MD0m3sferOkwWtp98bv+kcVfEHtRJgBVJzelrzg==}
+ 
+@@ -12638,10 +12343,6 @@
+     resolution: {integrity: sha512-Zba82s87IFq9A9XmjiX5uZA/ARWDrB03OHlq+Vw1fSdt0I+4/Kutwy8BP4Y/y/aORMo61FQ0vIb5j44vSo5Pkg==}
+     engines: {node: ^18.0.0 || >=20.0.0}
+ 
+-  tinypool@2.2.0:
+-    resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
+-    engines: {node: ^20.0.0 || >=22.0.0}
+-
+   tinyqueue@3.0.0:
+     resolution: {integrity: sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==}
+ 
+@@ -12674,9 +12375,6 @@
+   token-types@6.1.2:
+     resolution: {integrity: sha512-dRXchy+C0IgK8WPC6xvCHFRIWYUbqqdEIKPaKo/AcTUNzwLTK6AH7RjdLWsEZcAN/TBdtfUw3PYEgPr5VPr6ww==}
+     engines: {node: '>=14.16'}
+-
+-  toposort@2.0.2:
+-    resolution: {integrity: sha512-0a5EOkAUp8D4moMi2W8ZF8jcga7BgZd91O/yabJCFY8az+XSzeGyTKs0Aoo897iV1Nj6guFq8orWDS96z91oGg==}
+ 
+   totalist@3.0.1:
+     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
+@@ -13551,9 +13249,6 @@
+   yoctocolors@2.2.0:
+     resolution: {integrity: sha512-xYqdZFUK/VYazNl/oCDYN+3WloWQwMfZxBoiNt6qNyk+xfOdi598muWE42rNZFp1kNOiqW936q5RhUdnpqElSg==}
+     engines: {node: '>=18'}
+-
+-  yup@1.7.1:
+-    resolution: {integrity: sha512-GKHFX2nXul2/4Dtfxhozv701jLQHdf6J34YDh2cEkpqoo8le5Mg6/LrdseVLrFarmFygZTlfIhHx/QKfb/QWXw==}
+ 
+   zimmerframe@1.1.4:
+     resolution: {integrity: sha512-B58NGBEoc8Y9MWWCQGl/gq9xBCe4IiKM0a2x7GZdQKOW5Exr8S1W24J6OgM1njK8xCRGvAJIL/MxXHf6SkmQKQ==}
+@@ -16185,94 +15880,6 @@
+     dependencies:
+       '@fortawesome/fontawesome-common-types': 7.3.1
+ 
+-  '@futo-org/backups-api-client@1.14.0':
+-    dependencies:
+-      '@oazapfts/runtime': 1.2.0
+-
+-  '@futo-org/backups-orchestrator-api@1.14.0(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)(@nestjs/platform-socket.io@12.2.0)(@nestjs/schedule@12.0.2(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0))(@nestjs/swagger@12.0.3(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)(@typescript/typescript6@6.0.2)(reflect-metadata@0.2.2))(@nestjs/websockets@12.2.0)(kysely@0.29.7)(reflect-metadata@0.2.2)(supports-color@8.1.1)':
+-    dependencies:
+-      '@futo-org/backups-api-client': 1.14.0
+-      '@futo-org/restic-wrapper': 1.7.0
+-      '@immich/sql-tools': 0.7.0
+-      '@nestjs/common': 12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+-      '@nestjs/core': 12.2.0(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.2.0)(@nestjs/websockets@12.2.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+-      '@nestjs/event-emitter': 12.0.1(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)
+-      '@nestjs/jwt': 12.0.3(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))
+-      '@nestjs/platform-socket.io': 12.2.0(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/websockets@12.2.0)(rxjs@7.8.2)(supports-color@8.1.1)
+-      '@nestjs/schedule': 12.0.2(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)
+-      '@nestjs/swagger': 12.0.3(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)(@typescript/typescript6@6.0.2)(reflect-metadata@0.2.2)
+-      '@nestjs/websockets': 12.2.0(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)(@nestjs/platform-socket.io@12.2.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+-      better-sqlite3: 12.11.1
+-      cookie: 1.1.1
+-      cron: 4.4.0
+-      express: 5.3.0(supports-color@8.1.1)
+-      kysely: 0.29.7
+-      nestjs-kysely: 3.1.4(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)(kysely@0.29.7)(reflect-metadata@0.2.2)
+-      nestjs-zod: 5.5.0(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/swagger@12.0.3(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)(@typescript/typescript6@6.0.2)(reflect-metadata@0.2.2))(rxjs@7.8.2)(zod@4.4.3)
+-      openid-client: 6.8.8
+-      rxjs: 7.8.2
+-      socket.io: 4.8.4(supports-color@8.1.1)
+-      zod: 4.4.3
+-    transitivePeerDependencies:
+-      - bufferutil
+-      - reflect-metadata
+-      - supports-color
+-      - utf-8-validate
+-
+-  '@futo-org/backups-orchestrator-ui@1.14.0(@immich/ui@0.90.0(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0)))(@lingui/cli@6.10.1(esbuild@0.28.2)(rolldown@1.2.15)(supports-color@8.1.1))(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(svelte@5.57.2(@typescript-eslint/types@8.72.0))':
+-    dependencies:
+-      '@futo-org/backups-api-client': 1.14.0
+-      '@immich/ui': 0.90.0(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+-      '@lingui/core': 5.9.5
+-      '@material-symbols/svg-400': 0.48.2
+-      '@mdi/js': 7.4.47
+-      '@oazapfts/runtime': 1.2.0
+-      '@tanstack/svelte-query': 6.3.5(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+-      cron-validate: 1.5.3
+-      cronstrue: 3.38.0
+-      lodash.debounce: 4.0.8
+-      luxon: 3.7.2
+-      socket.io-client: 4.8.4(supports-color@8.1.1)
+-      svelte: 5.57.2(@typescript-eslint/types@8.72.0)
+-      svelte-i18n-lingui: 0.2.2(@lingui/cli@6.10.1(esbuild@0.28.2)(rolldown@1.2.15)(supports-color@8.1.1))(@lingui/core@5.9.5)(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+-    transitivePeerDependencies:
+-      - '@lingui/babel-plugin-lingui-macro'
+-      - '@lingui/cli'
+-      - babel-plugin-macros
+-      - bufferutil
+-      - supports-color
+-      - typescript
+-      - utf-8-validate
+-
+-  '@futo-org/backups-orchestrator-ui@1.14.0(@immich/ui@0.91.1(@sveltejs/kit@3.1.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0))(zod@4.4.3))(@lingui/cli@6.10.1(esbuild@0.28.2)(rolldown@1.2.15)(supports-color@8.1.1))(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(svelte@5.57.2(@typescript-eslint/types@8.72.0))':
+-    dependencies:
+-      '@futo-org/backups-api-client': 1.14.0
+-      '@immich/ui': 0.91.1(@sveltejs/kit@3.1.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0))(zod@4.4.3)
+-      '@lingui/core': 5.9.5
+-      '@material-symbols/svg-400': 0.48.2
+-      '@mdi/js': 7.4.47
+-      '@oazapfts/runtime': 1.2.0
+-      '@tanstack/svelte-query': 6.3.5(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+-      cron-validate: 1.5.3
+-      cronstrue: 3.38.0
+-      lodash.debounce: 4.0.8
+-      luxon: 3.7.2
+-      socket.io-client: 4.8.4(supports-color@8.1.1)
+-      svelte: 5.57.2(@typescript-eslint/types@8.72.0)
+-      svelte-i18n-lingui: 0.2.2(@lingui/cli@6.10.1(esbuild@0.28.2)(rolldown@1.2.15)(supports-color@8.1.1))(@lingui/core@5.9.5)(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+-    transitivePeerDependencies:
+-      - '@lingui/babel-plugin-lingui-macro'
+-      - '@lingui/cli'
+-      - babel-plugin-macros
+-      - bufferutil
+-      - supports-color
+-      - typescript
+-      - utf-8-validate
+-
+-  '@futo-org/restic-wrapper@1.7.0':
+-    dependencies:
+-      zod: 4.4.3
+-
+   '@golevelup/nestjs-discovery@7.0.3(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)':
+     dependencies:
+       '@nestjs/common': 12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+@@ -16456,21 +16063,6 @@
+       kysely-postgres-js: 5.0.1(kysely@0.29.7)(postgres@3.4.9)
+       pg-connection-string: 2.14.1
+       postgres: 3.4.9
+-
+-  '@immich/ui@0.90.0(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0))':
+-    dependencies:
+-      '@internationalized/date': 3.12.2
+-      '@mdi/js': 7.4.47
+-      '@sveltejs/kit': 2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1))
+-      bits-ui: 2.18.1(@internationalized/date@3.12.2)(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+-      fuse.js: 7.5.0
+-      luxon: 3.7.2
+-      simple-icons: 16.35.0
+-      svelte: 5.57.2(@typescript-eslint/types@8.72.0)
+-      svelte-highlight: 7.11.0
+-      tailwind-merge: 3.7.0
+-      tailwind-variants: 3.3.1(tailwind-merge@3.7.0)(tailwindcss@4.3.3)
+-      tailwindcss: 4.3.3
+ 
+   '@immich/ui@0.91.1(@sveltejs/kit@3.1.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0))(zod@4.4.3)':
+     dependencies:
+@@ -16876,126 +16468,6 @@
+     dependencies:
+       '@lezer/common': 1.5.2
+ 
+-  '@lingui/babel-plugin-extract-messages@6.10.1':
+-    dependencies:
+-      '@lingui/conf': 6.10.1
+-
+-  '@lingui/babel-plugin-lingui-macro@6.10.1(@babel/core@7.29.7(supports-color@8.1.1))':
+-    dependencies:
+-      '@lingui/conf': 6.10.1
+-      '@lingui/message-utils': 6.10.1
+-    optionalDependencies:
+-      '@babel/core': 7.29.7(supports-color@8.1.1)
+-
+-  '@lingui/cli@6.10.1(esbuild@0.28.2)(rolldown@1.2.15)(supports-color@8.1.1)':
+-    dependencies:
+-      '@babel/core': 7.29.7(supports-color@8.1.1)
+-      '@babel/generator': 7.29.8
+-      '@babel/parser': 7.29.9
+-      '@babel/types': 7.29.8
+-      '@lingui/babel-plugin-extract-messages': 6.10.1
+-      '@lingui/babel-plugin-lingui-macro': 6.10.1(@babel/core@7.29.7(supports-color@8.1.1))
+-      '@lingui/conf': 6.10.1
+-      '@lingui/core': 6.10.1(@babel/core@7.29.7(supports-color@8.1.1))
+-      '@lingui/format-po': 6.10.1
+-      '@lingui/message-utils': 6.10.1
+-      '@lingui/native-tools': 0.1.6(@lingui/conf@6.10.1)
+-      chokidar: 5.0.0
+-      cli-table3: 0.6.5
+-      commander: 14.0.3
+-      jiti: 2.7.0
+-      micromatch: 4.0.8
+-      ms: 2.1.3
+-      normalize-path: 3.0.0
+-      ora: 9.4.1
+-      pseudolocale: 3.1.0
+-      source-map: 0.7.6
+-      tinypool: 2.2.0
+-    optionalDependencies:
+-      esbuild: 0.28.2
+-      rolldown: 1.2.15
+-    transitivePeerDependencies:
+-      - babel-plugin-macros
+-      - supports-color
+-
+-  '@lingui/conf@6.10.1':
+-    dependencies:
+-      jest-validate: 29.7.0
+-      jiti: 2.7.0
+-      lilconfig: 3.1.3
+-      normalize-path: 3.0.0
+-
+-  '@lingui/core@5.9.5':
+-    dependencies:
+-      '@babel/runtime': 7.29.7
+-      '@lingui/message-utils': 5.9.5
+-
+-  '@lingui/core@6.10.1(@babel/core@7.29.7(supports-color@8.1.1))':
+-    dependencies:
+-      '@lingui/babel-plugin-lingui-macro': 6.10.1(@babel/core@7.29.7(supports-color@8.1.1))
+-      '@lingui/message-utils': 6.10.1
+-    transitivePeerDependencies:
+-      - '@babel/core'
+-
+-  '@lingui/format-po@6.10.1':
+-    dependencies:
+-      '@lingui/conf': 6.10.1
+-      '@lingui/message-utils': 6.10.1
+-      pofile-ts: 4.0.3
+-
+-  '@lingui/message-utils@5.9.5':
+-    dependencies:
+-      '@messageformat/parser': 5.2.0
+-      js-sha256: 0.10.1
+-
+-  '@lingui/message-utils@6.10.1':
+-    dependencies:
+-      '@messageformat/date-skeleton': 1.1.0
+-      '@messageformat/parser': 5.2.0
+-      js-sha256: 0.10.1
+-
+-  '@lingui/native-tools-android-arm64@0.1.6':
+-    optional: true
+-
+-  '@lingui/native-tools-darwin-arm64@0.1.6':
+-    optional: true
+-
+-  '@lingui/native-tools-darwin-x64@0.1.6':
+-    optional: true
+-
+-  '@lingui/native-tools-linux-arm64-gnu@0.1.6':
+-    optional: true
+-
+-  '@lingui/native-tools-linux-arm64-musl@0.1.6':
+-    optional: true
+-
+-  '@lingui/native-tools-linux-x64-gnu@0.1.6':
+-    optional: true
+-
+-  '@lingui/native-tools-linux-x64-musl@0.1.6':
+-    optional: true
+-
+-  '@lingui/native-tools-win32-arm64-msvc@0.1.6':
+-    optional: true
+-
+-  '@lingui/native-tools-win32-x64-msvc@0.1.6':
+-    optional: true
+-
+-  '@lingui/native-tools@0.1.6(@lingui/conf@6.10.1)':
+-    dependencies:
+-      '@lingui/conf': 6.10.1
+-      '@swc/types': 0.1.28
+-    optionalDependencies:
+-      '@lingui/native-tools-android-arm64': 0.1.6
+-      '@lingui/native-tools-darwin-arm64': 0.1.6
+-      '@lingui/native-tools-darwin-x64': 0.1.6
+-      '@lingui/native-tools-linux-arm64-gnu': 0.1.6
+-      '@lingui/native-tools-linux-arm64-musl': 0.1.6
+-      '@lingui/native-tools-linux-x64-gnu': 0.1.6
+-      '@lingui/native-tools-linux-x64-musl': 0.1.6
+-      '@lingui/native-tools-win32-arm64-msvc': 0.1.6
+-      '@lingui/native-tools-win32-x64-msvc': 0.1.6
+-
+   '@lukeed/csprng@1.1.0': {}
+ 
+   '@mapbox/jsonlint-lines-primitives@2.0.3': {}
+@@ -17051,8 +16523,6 @@
+       pbf: 5.1.2
+ 
+   '@marijn/find-cluster-break@1.0.3': {}
+-
+-  '@material-symbols/svg-400@0.48.2': {}
+ 
+   '@mdi/js@7.4.47': {}
+ 
+@@ -17106,12 +16576,6 @@
+     dependencies:
+       '@chevrotain/types': 11.1.2
+ 
+-  '@messageformat/date-skeleton@1.1.0': {}
+-
+-  '@messageformat/parser@5.2.0':
+-    dependencies:
+-      moo: 0.5.3
+-
+   '@microsoft/tsdoc@0.17.1': {}
+ 
+   '@msgpackr-extract/msgpackr-extract-darwin-arm64@3.0.4':
+@@ -17208,18 +16672,6 @@
+     optionalDependencies:
+       '@nestjs/platform-express': 12.2.0(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)(supports-color@8.1.1)
+       '@nestjs/websockets': 12.2.0(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)(@nestjs/platform-socket.io@12.2.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+-
+-  '@nestjs/event-emitter@12.0.1(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.2.0)':
+-    dependencies:
+-      '@nestjs/common': 12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+-      '@nestjs/core': 12.2.0(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.2.0)(@nestjs/websockets@12.2.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+-      eventemitter2: 6.4.9
+-
+-  '@nestjs/jwt@12.0.3(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))':
+-    dependencies:
+-      '@nestjs/common': 12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
+-      '@types/jsonwebtoken': 9.0.10
+-      jsonwebtoken: 9.0.3
+ 
+   '@nestjs/mapped-types@12.0.0(@nestjs/common@12.2.0(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(reflect-metadata@0.2.2)':
+     dependencies:
+@@ -18084,27 +17536,6 @@
+       - '@types/node'
+       - rollup
+ 
+-  '@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1))':
+-    dependencies:
+-      '@standard-schema/spec': 1.1.0
+-      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.0)
+-      '@sveltejs/vite-plugin-svelte': 7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1))
+-      '@types/cookie': 0.6.0
+-      acorn: 8.19.0
+-      cookie: 0.6.0
+-      devalue: 5.9.4
+-      esm-env: 1.2.2
+-      kleur: 4.1.5
+-      magic-string: 0.30.21
+-      mrmime: 2.0.1
+-      set-cookie-parser: 3.2.2
+-      sirv: 3.0.2
+-      svelte: 5.57.2(@typescript-eslint/types@8.72.0)
+-      vite: 8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)
+-    optionalDependencies:
+-      '@opentelemetry/api': 1.10.0
+-      typescript: '@typescript/typescript6@6.0.2'
+-
+   '@sveltejs/kit@3.1.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1))':
+     dependencies:
+       '@rolldown/pluginutils': 1.0.1
+@@ -18472,8 +17903,6 @@
+   '@types/cookie-parser@1.4.10(@types/express@5.0.6)':
+     dependencies:
+       '@types/express': 5.0.6
+-
+-  '@types/cookie@0.6.0': {}
+ 
+   '@types/cookiejar@2.1.5': {}
+ 
+@@ -19749,11 +19178,6 @@
+       node-gyp: 13.1.0
+       node-gyp-build: 4.8.4
+ 
+-  better-sqlite3@12.11.1:
+-    dependencies:
+-      bindings: 1.5.0
+-      prebuild-install: 7.1.3
+-
+   bidi-js@1.1.0:
+     dependencies:
+       require-from-string: 2.0.2
+@@ -19761,23 +19185,6 @@
+   big.js@5.2.2: {}
+ 
+   binary-extensions@2.3.0: {}
+-
+-  bindings@1.5.0:
+-    dependencies:
+-      file-uri-to-path: 1.0.0
+-
+-  bits-ui@2.18.1(@internationalized/date@3.12.2)(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0)):
+-    dependencies:
+-      '@floating-ui/core': 1.8.0
+-      '@floating-ui/dom': 1.8.0
+-      '@internationalized/date': 3.12.2
+-      esm-env: 1.2.2
+-      runed: 0.35.1(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+-      svelte: 5.57.2(@typescript-eslint/types@8.72.0)
+-      svelte-toolbelt: 0.10.6(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+-      tabbable: 6.5.0
+-    transitivePeerDependencies:
+-      - '@sveltejs/kit'
+ 
+   bits-ui@2.18.1(@internationalized/date@3.12.2)(@sveltejs/kit@3.1.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0)):
+     dependencies:
+@@ -20209,8 +19616,6 @@
+ 
+   commander@13.1.0: {}
+ 
+-  commander@14.0.3: {}
+-
+   commander@15.0.0: {}
+ 
+   commander@2.20.3: {}
+@@ -20338,11 +19743,7 @@
+ 
+   cookie-signature@1.2.2: {}
+ 
+-  cookie@0.6.0: {}
+-
+   cookie@0.7.2: {}
+-
+-  cookie@1.1.1: {}
+ 
+   cookie@2.0.1: {}
+ 
+@@ -20419,16 +19820,10 @@
+     dependencies:
+       luxon: 3.7.2
+ 
+-  cron-validate@1.5.3:
+-    dependencies:
+-      yup: 1.7.1
+-
+   cron@4.4.0:
+     dependencies:
+       '@types/luxon': 3.7.6
+       luxon: 3.7.2
+-
+-  cronstrue@3.38.0: {}
+ 
+   cross-spawn@7.0.6:
+     dependencies:
+@@ -21638,8 +21033,6 @@
+       '@types/estree-jsx': 1.0.5
+       '@types/unist': 3.0.3
+ 
+-  estree-walker-ts@1.1.0: {}
+-
+   estree-walker@2.0.2: {}
+ 
+   estree-walker@3.0.3:
+@@ -21663,8 +21056,6 @@
+       es5-ext: 0.10.64
+ 
+   event-target-shim@5.0.1: {}
+-
+-  eventemitter2@6.4.9: {}
+ 
+   eventemitter3@4.0.7: {}
+ 
+@@ -21704,7 +21095,8 @@
+     optionalDependencies:
+       exiftool-vendored.exe: 13.59.3
+ 
+-  expand-template@2.0.3: {}
++  expand-template@2.0.3:
++    optional: true
+ 
+   expect-type@1.4.0: {}
+ 
+@@ -21879,8 +21271,6 @@
+     transitivePeerDependencies:
+       - supports-color
+ 
+-  file-uri-to-path@1.0.0: {}
+-
+   fill-range@7.1.1:
+     dependencies:
+       to-regex-range: 5.0.1
+@@ -22127,7 +21517,8 @@
+     dependencies:
+       resolve-pkg-maps: 1.0.0
+ 
+-  github-from-package@0.0.0: {}
++  github-from-package@0.0.0:
++    optional: true
+ 
+   github-slugger@1.5.0: {}
+ 
+@@ -23042,8 +22433,6 @@
+     optionalDependencies:
+       '@pkgjs/parseargs': 0.11.0
+ 
+-  jest-get-type@29.6.3: {}
+-
+   jest-util@29.7.0:
+     dependencies:
+       '@jest/types': 29.6.3
+@@ -23053,15 +22442,6 @@
+       graceful-fs: 4.2.11
+       picomatch: 2.3.2
+ 
+-  jest-validate@29.7.0:
+-    dependencies:
+-      '@jest/types': 29.6.3
+-      camelcase: 6.3.0
+-      chalk: 4.1.2
+-      jest-get-type: 29.6.3
+-      leven: 3.1.0
+-      pretty-format: 29.7.0
+-
+   jest-worker@27.5.1:
+     dependencies:
+       '@types/node': 24.19.2
+@@ -23092,8 +22472,6 @@
+       '@sideway/pinpoint': 2.0.0
+ 
+   jose@6.2.13: {}
+-
+-  js-sha256@0.10.1: {}
+ 
+   js-tokens@10.0.0: {}
+ 
+@@ -23257,8 +22635,6 @@
+ 
+   kleur@3.0.3: {}
+ 
+-  kleur@4.1.5: {}
+-
+   known-css-properties@0.37.0: {}
+ 
+   koa-compose@4.1.0: {}
+@@ -24347,7 +23723,8 @@
+ 
+   nanoid@3.3.20: {}
+ 
+-  napi-build-utils@2.0.0: {}
++  napi-build-utils@2.0.0:
++    optional: true
+ 
+   napi-postinstall@0.3.4: {}
+ 
+@@ -24429,6 +23806,7 @@
+   node-abi@3.92.0:
+     dependencies:
+       semver: 7.8.5
++    optional: true
+ 
+   node-abort-controller@3.1.1: {}
+ 
+@@ -24915,8 +24293,6 @@
+   pngjs@5.0.0: {}
+ 
+   pngjs@7.0.0: {}
+-
+-  pofile-ts@4.0.3: {}
+ 
+   point-in-polygon-hao@1.2.4:
+     dependencies:
+@@ -25446,6 +24822,7 @@
+       simple-get: 4.0.1
+       tar-fs: 2.1.5
+       tunnel-agent: 0.6.0
++    optional: true
+ 
+   prelude-ls@1.2.1: {}
+ 
+@@ -25494,12 +24871,6 @@
+       lodash: 4.18.1
+       renderkid: 3.0.0
+ 
+-  pretty-format@29.7.0:
+-    dependencies:
+-      '@jest/schemas': 29.6.3
+-      ansi-styles: 5.2.0
+-      react-is: 18.3.1
+-
+   pretty-format@30.5.1:
+     dependencies:
+       '@jest/react-is-18': react-is@18.3.1
+@@ -25546,8 +24917,6 @@
+       mkdirp: 3.0.1
+     transitivePeerDependencies:
+       - supports-color
+-
+-  property-expr@2.0.6: {}
+ 
+   property-information@5.6.0:
+     dependencies:
+@@ -25577,10 +24946,6 @@
+     dependencies:
+       forwarded: 0.2.0
+       ipaddr.js: 1.9.1
+-
+-  pseudolocale@3.1.0:
+-    dependencies:
+-      commander: 13.1.0
+ 
+   pump@3.0.4:
+     dependencies:
+@@ -26159,15 +25524,6 @@
+     dependencies:
+       queue-microtask: 1.2.3
+ 
+-  runed@0.35.1(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0)):
+-    dependencies:
+-      dequal: 2.0.3
+-      esm-env: 1.2.2
+-      lz-string: 1.5.0
+-      svelte: 5.57.2(@typescript-eslint/types@8.72.0)
+-    optionalDependencies:
+-      '@sveltejs/kit': 2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1))
+-
+   runed@0.35.1(@sveltejs/kit@3.1.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0)):
+     dependencies:
+       dequal: 2.0.3
+@@ -26366,8 +25722,6 @@
+       - supports-color
+ 
+   set-blocking@2.0.0: {}
+-
+-  set-cookie-parser@3.2.2: {}
+ 
+   set-function-length@1.2.2:
+     dependencies:
+@@ -26485,13 +25839,15 @@
+ 
+   signal-exit@4.1.0: {}
+ 
+-  simple-concat@1.0.1: {}
++  simple-concat@1.0.1:
++    optional: true
+ 
+   simple-get@4.0.1:
+     dependencies:
+       decompress-response: 6.0.0
+       once: 1.4.0
+       simple-concat: 1.0.1
++    optional: true
+ 
+   simple-icons@16.35.0: {}
+ 
+@@ -26882,18 +26238,6 @@
+   svelte-highlight@7.11.0:
+     dependencies:
+       highlight.js: 11.11.1
+-
+-  svelte-i18n-lingui@0.2.2(@lingui/cli@6.10.1(esbuild@0.28.2)(rolldown@1.2.15)(supports-color@8.1.1))(@lingui/core@5.9.5)(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(svelte@5.57.2(@typescript-eslint/types@8.72.0)):
+-    dependencies:
+-      '@lingui/cli': 6.10.1(esbuild@0.28.2)(rolldown@1.2.15)(supports-color@8.1.1)
+-      '@lingui/core': 5.9.5
+-      '@typescript-eslint/typescript-estree': 8.72.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)
+-      estree-walker-ts: 1.1.0
+-      js-sha256: 0.10.1
+-      svelte: 5.57.2(@typescript-eslint/types@8.72.0)
+-    transitivePeerDependencies:
+-      - supports-color
+-      - typescript
+ 
+   svelte-i18n@4.0.1(svelte@5.57.2(@typescript-eslint/types@8.72.0)):
+     dependencies:
+@@ -26955,15 +26299,6 @@
+     dependencies:
+       svelte-floating-ui: 1.5.8
+ 
+-  svelte-toolbelt@0.10.6(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0)):
+-    dependencies:
+-      clsx: 2.1.1
+-      runed: 0.35.1(@sveltejs/kit@2.70.3(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0))
+-      style-to-object: 1.0.14
+-      svelte: 5.57.2(@typescript-eslint/types@8.72.0)
+-    transitivePeerDependencies:
+-      - '@sveltejs/kit'
+-
+   svelte-toolbelt@0.10.6(@sveltejs/kit@3.1.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@typescript/typescript6@6.0.2)(svelte@5.57.2(@typescript-eslint/types@8.72.0))(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.102.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.2(@typescript-eslint/types@8.72.0)):
+     dependencies:
+       clsx: 2.1.1
+@@ -27221,8 +26556,6 @@
+       es5-ext: 0.10.64
+       next-tick: 1.1.0
+ 
+-  tiny-case@1.0.3: {}
+-
+   tiny-glob@0.2.9:
+     dependencies:
+       globalyzer: 0.1.0
+@@ -27242,8 +26575,6 @@
+       picomatch: 4.0.7
+ 
+   tinypool@1.1.1: {}
+-
+-  tinypool@2.2.0: {}
+ 
+   tinyqueue@3.0.0: {}
+ 
+@@ -27275,8 +26606,6 @@
+       '@borewit/text-codec': 0.2.2
+       '@tokenizer/token': 0.3.0
+       ieee754: 1.2.1
+-
+-  toposort@2.0.2: {}
+ 
+   totalist@3.0.1: {}
+ 
+@@ -27358,6 +26687,7 @@
+   tunnel-agent@0.6.0:
+     dependencies:
+       safe-buffer: 5.2.1
++    optional: true
+ 
+   tweetnacl@0.14.5: {}
+ 
+@@ -28300,13 +27630,6 @@
+ 
+   yoctocolors@2.2.0: {}
+ 
+-  yup@1.7.1:
+-    dependencies:
+-      property-expr: 2.0.6
+-      tiny-case: 1.0.3
+-      toposort: 2.0.2
+-      type-fest: 2.19.0
+-
+   zimmerframe@1.1.4: {}
+ 
+   zip-stream@6.0.1:
+--- a/server/package.json
++++ b/server/package.json
+@@ -40,7 +40,6 @@
+   },
+   "dependencies": {
+     "@extism/extism": "2.0.0-rc13",
+-    "@futo-org/backups-orchestrator-api": "1.14.0",
+     "@immich/plugin-sdk": "workspace:*",
+     "@immich/sql-tools": "^0.7.0",
+     "@nestjs/bullmq": "^12.0.0",
+--- a/server/src/app.module.ts
++++ b/server/src/app.module.ts
+@@ -1,25 +1,21 @@
+-import { OrchestrationApiModule, controllers as futoBackupsControllers } from '@futo-org/backups-orchestrator-api';
+ import { BullModule } from '@nestjs/bullmq';
+-import { Inject, Module, OnModuleDestroy, OnModuleInit, applyDecorators, forwardRef } from '@nestjs/common';
++import { Inject, Module, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+ import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+ import { ScheduleModule, SchedulerRegistry } from '@nestjs/schedule';
+-import { ApiExcludeController } from '@nestjs/swagger';
+ import { ClsModule } from 'nestjs-cls';
+ import { KyselyModule } from 'nestjs-kysely';
+ import { OpenTelemetryModule } from 'nestjs-otel';
+ import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
+-import { existsSync } from 'node:fs';
+-import { join } from 'node:path';
+ import { commandsAndQuestions } from 'src/commands/index.js';
+ import { IWorker } from 'src/constants.js';
+ import { controllers } from 'src/controllers/index.js';
+-import { ImmichEnvironment, ImmichWorker } from 'src/enum.js';
++import { ImmichWorker } from 'src/enum.js';
+ import { MaintenanceAuthGuard } from 'src/maintenance/maintenance-auth.guard.js';
+ import { MaintenanceHealthRepository } from 'src/maintenance/maintenance-health.repository.js';
+ import { MaintenanceWebsocketRepository } from 'src/maintenance/maintenance-websocket.repository.js';
+ import { MaintenanceWorkerController } from 'src/maintenance/maintenance-worker.controller.js';
+ import { MaintenanceWorkerService } from 'src/maintenance/maintenance-worker.service.js';
+-import { AuthGuard, Authenticated } from 'src/middleware/auth.guard.js';
++import { AuthGuard } from 'src/middleware/auth.guard.js';
+ import { ErrorInterceptor } from 'src/middleware/error.interceptor.js';
+ import { FileUploadInterceptor } from 'src/middleware/file-upload.interceptor.js';
+ import { GlobalExceptionFilter } from 'src/middleware/global-exception.filter.js';
+@@ -43,7 +39,6 @@
+ import { QueueService } from 'src/services/queue.service.js';
+ import { getKyselyConfig } from 'src/utils/database.js';
+ import { configureUserAgent } from 'src/utils/fetch.js';
+-import { detectMediaLocation, getBackupsStatePath } from 'src/utils/storage.js';
+ 
+ const common = [...repositories, ...services, GlobalExceptionFilter];
+ 
+@@ -58,15 +53,7 @@
+ const apiMiddleware = [FileUploadInterceptor, ...commonMiddleware, { provide: APP_GUARD, useClass: AuthGuard }];
+ 
+ const configRepository = new ConfigRepository();
+-const { bull, cls, database, environment, otel, storage } = configRepository.getEnv();
+-
+-const isFutoBackupsDevelopmentMode = environment !== ImmichEnvironment.Production;
+-const futoBackupsStatePath = getBackupsStatePath(storage.mediaLocation);
+-const futoBackupsCachePath = join(detectMediaLocation(storage.mediaLocation, existsSync), 'restic-cache');
+-
+-for (const controller of futoBackupsControllers) {
+-  applyDecorators(Authenticated({ admin: true }), ApiExcludeController())(controller);
+-}
++const { bull, cls, database, otel } = configRepository.getEnv();
+ 
+ const commonImports = [
+   ClsModule.forRoot(cls.config),
+@@ -120,24 +107,6 @@
+     ...bullImports,
+     ...commonImports,
+     ScheduleModule.forRoot(),
+-    OrchestrationApiModule.forRootAsync({
+-      imports: [forwardRef(() => ApiModule)],
+-      inject: [AuthService],
+-      useFactory: (authService: AuthService) => ({
+-        dialect: getKyselyConfig(database.config).dialect,
+-        statePath: futoBackupsStatePath,
+-        cachePath: futoBackupsCachePath,
+-        requireWsAuth: true,
+-        requireLock: true,
+-        developmentMode: isFutoBackupsDevelopmentMode,
+-        authenticate: (client) =>
+-          authService.authenticate({
+-            headers: client.request.headers,
+-            queryParams: {},
+-            metadata: { adminRoute: true, sharedLinkRoute: false, uri: '/api/futo-backups/socket.io' },
+-          }),
+-      }),
+-    }),
+   ],
+   controllers: [...controllers],
+   providers: [...common, ...apiMiddleware, { provide: IWorker, useValue: ImmichWorker.Api }],
+@@ -148,23 +117,6 @@
+ @Module({
+   imports: [
+     ...commonImports,
+-    OrchestrationApiModule.forRootAsync({
+-      imports: [forwardRef(() => MaintenanceModule)],
+-      inject: [MaintenanceWorkerService],
+-      useFactory: (maintenanceWorkerService: MaintenanceWorkerService) => ({
+-        dialect: getKyselyConfig(database.config).dialect,
+-        statePath: futoBackupsStatePath,
+-        cachePath: futoBackupsCachePath,
+-        externalBaseUrl: 'https://my.immich.app',
+-        requireWsAuth: true,
+-        requireLock: true,
+-        developmentMode: isFutoBackupsDevelopmentMode,
+-        authenticate: async (client) => {
+-          await maintenanceWorkerService.authenticate(client.request.headers);
+-          return { user: { isAdmin: true } };
+-        },
+-      }),
+-    }),
+   ],
+   controllers: [MaintenanceWorkerController],
+   providers: [
+--- a/server/src/maintenance/maintenance-auth.guard.ts
++++ b/server/src/maintenance/maintenance-auth.guard.ts
+@@ -1,5 +1,4 @@
+-import { controllers as futoBackupsControllers } from '@futo-org/backups-orchestrator-api';
+-import { CanActivate, ExecutionContext, Injectable, SetMetadata, Type, applyDecorators } from '@nestjs/common';
++import { CanActivate, ExecutionContext, Injectable, SetMetadata, applyDecorators } from '@nestjs/common';
+ import { Reflector } from '@nestjs/core';
+ import { Request } from 'express';
+ import { MaintenanceAuthDto } from 'src/dtos/maintenance.dto.js';
+@@ -35,8 +34,7 @@
+       targets,
+     );
+ 
+-    const isFutoBackupsRoute = (futoBackupsControllers as Type[]).includes(context.getClass());
+-    if (!options && !isFutoBackupsRoute) {
++    if (!options) {
+       return true;
+     }
+ 
+--- a/server/src/maintenance/maintenance-worker.service.ts
++++ b/server/src/maintenance/maintenance-worker.service.ts
+@@ -1,12 +1,9 @@
+-import { YuccaService } from '@futo-org/backups-orchestrator-api';
+ import { Injectable, UnauthorizedException } from '@nestjs/common';
+-import { ModuleRef } from '@nestjs/core';
+ import { parseCookie } from 'cookie';
+ import { NextFunction, Request, Response } from 'express';
+ import { jwtVerify } from 'jose';
+ import { readFileSync } from 'node:fs';
+ import { IncomingHttpHeaders } from 'node:http';
+-import { basename } from 'node:path';
+ import { serverVersion } from 'src/constants.js';
+ import { StorageCore } from 'src/cores/storage.core.js';
+ import {
+@@ -57,7 +54,6 @@
+     private processRepository: ProcessRepository,
+     private databaseRepository: DatabaseRepository,
+     private databaseBackupService: DatabaseBackupService,
+-    private moduleRef: ModuleRef,
+   ) {
+     this.logger.setContext(this.constructor.name);
+   }
+@@ -84,13 +80,6 @@
+     this.maintenanceWebsocketRepository.setStatusUpdateFn((status) => (this.#status = status));
+ 
+     await this.logSecret();
+-
+-    this.moduleRef.get(YuccaService, { strict: false }).setDatabaseHooks({
+-      tagName: 'yucca.v1.immichBackupFileName',
+-      dump: (signal) => this.databaseBackupService.createDatabaseBackup('', signal),
+-      cleanup: () => this.databaseBackupService.cleanupDatabaseBackups(),
+-      restore: (fileName) => this.databaseBackupService.restoreDatabaseBackup(basename(fileName)),
+-    });
+ 
+     if (state.action) {
+       void this.runAction(state.action);
+@@ -271,7 +260,7 @@
+         return this.runRestoreDatabase(action);
+       }
+       case MaintenanceAction.Rollback: {
+-        return this.runRollback(action);
++        throw new Error('FUTO Backups is not included in this RPM; use database restore instead.');
+       }
+     }
+   }
+@@ -331,67 +320,6 @@
+     });
+   }
+ 
+-  private async runRollback(action: SetMaintenanceModeDto) {
+-    const isLock = await this.databaseRepository.tryLock(DatabaseLock.MaintenanceOperation);
+-    if (!isLock) {
+-      return;
+-    }
+-
+-    this.logger.log(`Running maintenance action ${action.action}`);
+-
+-    await this.systemMetadataRepository.set(SystemMetadataKey.MaintenanceMode, {
+-      isMaintenanceMode: true,
+-      secret: this.secret,
+-      action: {
+-        action: MaintenanceAction.Start,
+-      },
+-    });
+-
+-    try {
+-      if (!action.rollbackRepositoryId || !action.rollbackSnapshotId) {
+-        throw new Error("Expected rollbackRepositoryId and rollbackSnapshotId but they're missing!");
+-      }
+-
+-      await this.rollback(action.rollbackRepositoryId, action.rollbackSnapshotId);
+-    } catch (error) {
+-      this.logger.error(`Encountered error running action: ${error}`);
+-      this.setStatus({
+-        active: true,
+-        action: action.action,
+-        task: 'error',
+-        error: String(error),
+-        futoBackupsJobId: this.#status.futoBackupsJobId,
+-      });
+-    }
+-  }
+-
+-  private async rollback(repositoryId: string, snapshotId: string): Promise<void> {
+-    this.setStatus({
+-      active: true,
+-      action: MaintenanceAction.Rollback,
+-    });
+-
+-    const futoBackups = this.moduleRef.get(YuccaService, { strict: false });
+-    const { jobId, task, immichBackupFileName } = await futoBackups.restoreSnapshotInplace(repositoryId, snapshotId);
+-
+-    this.setStatus({
+-      active: true,
+-      action: MaintenanceAction.Rollback,
+-      futoBackupsJobId: jobId,
+-    });
+-
+-    await task;
+-
+-    if (!immichBackupFileName) {
+-      return this.setAction({
+-        action: MaintenanceAction.SelectDatabaseRestore,
+-      });
+-    }
+-
+-    const backupFileName = basename(immichBackupFileName);
+-    await this.restoreBackup(backupFileName);
+-  }
+-
+   private async endMaintenance(): Promise<void> {
+     const state: MaintenanceModeState = { isMaintenanceMode: false as const };
+     await this.systemMetadataRepository.set(SystemMetadataKey.MaintenanceMode, state);
+--- a/server/src/services/futo-backups.service.ts
++++ /dev/null
+@@ -1,102 +0,0 @@
+-import { YuccaService as OrchestratorService, type ImmichDatabaseDumpConfig } from '@futo-org/backups-orchestrator-api';
+-import { Injectable, Optional } from '@nestjs/common';
+-import { basename } from 'node:path';
+-import { StorageCore } from 'src/cores/storage.core.js';
+-import { OnEvent } from 'src/decorators.js';
+-import type { SystemConfig } from 'src/dtos/config.dto.js';
+-import { ImmichWorker, MaintenanceAction, StorageFolder } from 'src/enum.js';
+-import type { ArgOf } from 'src/repositories/event.repository.js';
+-import { LibraryRepository } from 'src/repositories/library.repository.js';
+-import { DatabaseBackupService } from 'src/services/database-backup.service.js';
+-import { MaintenanceService } from 'src/services/maintenance.service.js';
+-import { SystemConfigService } from 'src/services/system-config.service.js';
+-import { getExternalDomain } from 'src/utils/misc.js';
+-
+-@Injectable()
+-export class FutoBackupsService {
+-  constructor(
+-    private readonly libraryRepository: LibraryRepository,
+-    private readonly databaseBackupService: DatabaseBackupService,
+-    private readonly systemConfigService: SystemConfigService,
+-    @Optional() private readonly maintenanceService: MaintenanceService,
+-    @Optional() private readonly orchestratorService: OrchestratorService,
+-  ) {}
+-
+-  private updateSystemConfig({ server }: SystemConfig) {
+-    this.orchestratorService.setExternalBaseUrl(getExternalDomain(server));
+-  }
+-
+-  private async updateLibraryConfig() {
+-    const libraries = await this.libraryRepository.getAll();
+-
+-    this.orchestratorService.setImmichIntegration({
+-      dataPath: StorageCore.getMediaLocation(),
+-      dataFolders: Object.values(StorageFolder),
+-      libraries: libraries
+-        .filter((library) => !library.deletedAt)
+-        .map(({ id, name, importPaths, exclusionPatterns }) => ({ id, name, importPaths, exclusionPatterns })),
+-      hooks: {
+-        getImmichDatabaseDumpConfig: () => this.getImmichDatabaseDumpConfig(),
+-        configureImmichDatabaseDump: (databaseDump) => this.configureImmichDatabaseDump(databaseDump),
+-        enterMaintenanceRollback: (repositoryId, snapshotId) => this.enterMaintenanceRollback(repositoryId, snapshotId),
+-      },
+-    });
+-  }
+-
+-  private async getImmichDatabaseDumpConfig(): Promise<ImmichDatabaseDumpConfig> {
+-    const { backup } = await this.systemConfigService.getAdminConfig();
+-    return { enabled: backup.database.enabled, keepLastAmount: backup.database.keepLastAmount };
+-  }
+-
+-  private async configureImmichDatabaseDump(databaseDump: Partial<ImmichDatabaseDumpConfig>) {
+-    const config = await this.systemConfigService.getAdminConfig();
+-    await this.systemConfigService.updateAdminConfig({
+-      ...config,
+-      backup: { ...config.backup, database: { ...config.backup.database, ...databaseDump } },
+-    });
+-  }
+-
+-  private enterMaintenanceRollback(repositoryId: string, snapshotId: string) {
+-    return this.maintenanceService.startMaintenance(
+-      {
+-        action: MaintenanceAction.Rollback,
+-        rollbackRepositoryId: repositoryId,
+-        rollbackSnapshotId: snapshotId,
+-      },
+-      'futo-backups-rollback',
+-    );
+-  }
+-
+-  @OnEvent({ name: 'ConfigInit', workers: [ImmichWorker.Api] })
+-  onConfigInit({ newConfig }: ArgOf<'ConfigInit'>) {
+-    this.updateSystemConfig(newConfig);
+-    void this.updateLibraryConfig();
+-
+-    this.orchestratorService.setDatabaseHooks({
+-      tagName: 'yucca.v1.immichBackupFileName',
+-      dump: (signal) => this.databaseBackupService.createDatabaseBackup('', signal),
+-      cleanup: () => this.databaseBackupService.cleanupDatabaseBackups(),
+-      restore: (fileName) => this.databaseBackupService.restoreDatabaseBackup(basename(fileName)),
+-    });
+-  }
+-
+-  @OnEvent({ name: 'ConfigUpdate', workers: [ImmichWorker.Api], server: true })
+-  onConfigUpdate({ newConfig }: ArgOf<'ConfigUpdate'>) {
+-    this.updateSystemConfig(newConfig);
+-  }
+-
+-  @OnEvent({ name: 'LibraryCreate', workers: [ImmichWorker.Api], server: true })
+-  onLibraryCreate() {
+-    void this.updateLibraryConfig();
+-  }
+-
+-  @OnEvent({ name: 'LibraryUpdate', workers: [ImmichWorker.Api], server: true })
+-  onLibraryUpdate() {
+-    void this.updateLibraryConfig();
+-  }
+-
+-  @OnEvent({ name: 'LibraryDelete', workers: [ImmichWorker.Api], server: true })
+-  onLibraryDelete() {
+-    void this.updateLibraryConfig();
+-  }
+-}
+--- a/server/src/services/index.ts
++++ b/server/src/services/index.ts
+@@ -13,7 +13,6 @@
+ import { DatabaseService } from 'src/services/database.service.js';
+ import { DownloadService } from 'src/services/download.service.js';
+ import { DuplicateService } from 'src/services/duplicate.service.js';
+-import { FutoBackupsService } from 'src/services/futo-backups.service.js';
+ import { HlsService } from 'src/services/hls.service.js';
+ import { IntegrityService } from 'src/services/integrity.service.js';
+ import { JobService } from 'src/services/job.service.js';
+@@ -69,7 +68,6 @@
+   DatabaseService,
+   DownloadService,
+   DuplicateService,
+-  FutoBackupsService,
+   IntegrityService,
+   HlsService,
+   JobService,
+--- a/server/src/services/server.service.ts
++++ b/server/src/services/server.service.ts
+@@ -90,7 +90,6 @@
+       reverseGeocoding,
+       metadata,
+       map,
+-      backup,
+       machineLearning,
+       trash,
+       oauth,
+@@ -105,7 +104,7 @@
+       facialRecognition: isFacialRecognitionEnabled(machineLearning),
+       duplicateDetection: isDuplicateDetectionEnabled(machineLearning),
+       map: map.enabled,
+-      backups: !!backup.beta,
++      backups: false,
+       reverseGeocoding: reverseGeocoding.enabled,
+       importFaces: metadata.faces.import,
+       sidecar: true,
+--- a/web/package.json
++++ b/web/package.json
+@@ -33,7 +33,6 @@
+   },
+   "dependencies": {
+     "@formatjs/icu-messageformat-parser": "^3.0.0",
+-    "@futo-org/backups-orchestrator-ui": "1.14.0",
+     "@immich/justified-layout-wasm": "^0.4.3",
+     "@immich/sdk": "workspace:*",
+     "@immich/ui": "^0.91.0",
+--- a/web/src/lib/components/layouts/AdminPageLayout.svelte
++++ b/web/src/lib/components/layouts/AdminPageLayout.svelte
+@@ -2,11 +2,9 @@
+   import BreadcrumbActionPage from '#lib/components/BreadcrumbActionPage.svelte';
+   import NavigationBar from '#lib/components/shared-components/navigation-bar/NavigationBar.svelte';
+   import BottomInfo from '#lib/components/shared-components/side-bar/BottomInfo.svelte';
+-  import { featureFlagsManager } from '#lib/managers/feature-flags-manager.svelte.ts';
+   import { Route } from '#lib/route.ts';
+   import { sidebarStore } from '#lib/stores/sidebar.svelte.ts';
+   import type { HeaderButtonActionItem } from '#lib/types.ts';
+-  import { ImmichBackupsAdminNavButton } from '@futo-org/backups-orchestrator-ui';
+   import { AppShell, AppShellHeader, AppShellSidebar, MenuItemType, NavbarItem, type BreadcrumbItem } from '@immich/ui';
+   import { mdiAccountMultipleOutline, mdiBookshelf, mdiCog, mdiServer, mdiTrayFull, mdiWrench } from '@mdi/js';
+   import type { Snippet } from 'svelte';
+@@ -30,10 +28,6 @@
+     class="flex h-full flex-col justify-between gap-2 border-none shadow-none"
+   >
+     <div class="flex flex-col gap-1 pe-4 pt-8">
+-      {#if featureFlagsManager.value.backups}
+-        <ImmichBackupsAdminNavButton href={Route.backups()} />
+-      {/if}
+-
+       <NavbarItem title={$t('users')} href={Route.users()} icon={mdiAccountMultipleOutline} />
+       <NavbarItem title={$t('external_libraries')} href={Route.libraries()} icon={mdiBookshelf} />
+       <NavbarItem title={$t('admin.queues')} href={Route.queues()} icon={mdiTrayFull} />
+--- a/web/src/lib/components/shared-components/side-bar/BottomInfo.svelte
++++ b/web/src/lib/components/shared-components/side-bar/BottomInfo.svelte
+@@ -1,9 +1,4 @@
+ <script lang="ts">
+-  import { authManager } from '#lib/managers/auth-manager.svelte.ts';
+-  import { featureFlagsManager } from '#lib/managers/feature-flags-manager.svelte.ts';
+-  import { Route } from '#lib/route.ts';
+-  import { hideBackupsReminder } from '#lib/stores/preferences.store.ts';
+-  import { ImmichBackupsSidebarItem } from '@futo-org/backups-orchestrator-ui';
+   import PurchaseInfo from './PurchaseInfo.svelte';
+   import ServerStatus from './ServerStatus.svelte';
+   import StorageSpace from './StorageSpace.svelte';
+@@ -12,9 +7,6 @@
+ <div class="ms-4 mt-auto overflow-hidden rounded-lg">
+   <StorageSpace />
+ 
+-  {#if authManager.user.isAdmin && featureFlagsManager.value.backups && !$hideBackupsReminder}
+-    <ImmichBackupsSidebarItem href={Route.backups()} />
+-  {/if}
+ </div>
+ 
+ <PurchaseInfo />
+--- a/web/src/lib/managers/language-manager.svelte.ts
++++ b/web/src/lib/managers/language-manager.svelte.ts
+@@ -1,7 +1,6 @@
+ import { eventManager } from '#lib/managers/event-manager.svelte.ts';
+ import { lang } from '#lib/stores/preferences.store.ts';
+-import { convertBCP47, langs } from '#lib/utils/i18n.ts';
+-import { setYuccaLanguage } from '@futo-org/backups-orchestrator-ui';
++import { langs } from '#lib/utils/i18n.ts';
+ 
+ class LanguageManager {
+   constructor() {
+@@ -22,8 +21,6 @@
+   }
+ 
+   async setLanguage(code: string) {
+-    await setYuccaLanguage(convertBCP47(code));
+-
+     const item = langs.find((item) => item.code === code);
+     if (!item) {
+       return;
+--- a/web/src/routes/+layout.ts
++++ b/web/src/routes/+layout.ts
+@@ -1,13 +1,9 @@
+ import { languageManager } from '#lib/managers/language-manager.svelte.ts';
+ import { readPreloadedQuery } from '#lib/queries/client.ts';
+ import { getServerConfigQuery } from '#lib/queries/server-info.query.ts';
+-import { lang } from '#lib/stores/preferences.store.ts';
+ import { init } from '#lib/utils/client.ts';
+-import { convertBCP47 } from '#lib/utils/i18n.ts';
+ import { maintenanceCreateUrl, maintenanceReturnUrl, maintenanceShouldRedirect } from '#lib/utils/maintenance.ts';
+-import { configureYucca } from '@futo-org/backups-orchestrator-ui';
+ import { commandPaletteManager } from '@immich/ui';
+-import { get } from 'svelte/store';
+ import { goto } from '$app/navigation';
+ import type { LayoutLoad } from './$types';
+ 
+@@ -15,8 +11,6 @@
+ export const csr = true;
+ 
+ export const load = (async ({ fetch, url }) => {
+-  configureYucca({ api: 'orchestrator', language: convertBCP47(get(lang)) });
+-
+   let error;
+   try {
+     await init(fetch);
+--- a/web/src/routes/admin/backups/+page.svelte
++++ /dev/null
+@@ -1,57 +0,0 @@
+-<script lang="ts">
+-  import HideBackupsReminder from '#lib/components/backups/HideBackupsReminder.svelte';
+-  import AdminPageLayout from '#lib/components/layouts/AdminPageLayout.svelte';
+-  import { Route } from '#lib/route.ts';
+-  import { ImmichBackupsPage, YuccaContext } from '@futo-org/backups-orchestrator-ui';
+-  import type { ComponentProps } from 'svelte';
+-  import { goto } from '$app/navigation';
+-  import type { PageData } from './$types';
+-
+-  type Props = {
+-    data: PageData;
+-  };
+-
+-  const { data }: Props = $props();
+-
+-  const questions: ComponentProps<typeof ImmichBackupsPage>['questions'] = [
+-    // {
+-    //   title: 'Where can I store my backups?',
+-    //   answer: 'TODO',
+-    // },
+-    // {
+-    //   title: 'Does my Immich product key include FUTO Backups?',
+-    //   answer: 'TODO',
+-    // },
+-    // {
+-    //   title: 'Do I need FUTO Backups to use Immich?',
+-    //   answer: 'TODO',
+-    // },
+-    // {
+-    //   title: 'How is FUTO Cloud priced?',
+-    //   answer: 'TODO',
+-    // },
+-    // {
+-    //   title: 'What does FUTO Backups protect?',
+-    //   answer: 'TODO',
+-    // },
+-  ];
+-</script>
+-
+-{#snippet hideReminder()}
+-  <HideBackupsReminder />
+-{/snippet}
+-
+-<YuccaContext>
+-  <ImmichBackupsPage
+-    questions={[{ title: 'Already back up your library elsewhere?', answer: hideReminder }, ...questions]}
+-    onConfigure={() => goto(Route.backupSettings())}
+-    onViewAttempts={() => goto(Route.backupAttempts())}
+-    onViewSnapshots={() => goto(Route.backupSnapshots())}
+-  >
+-    {#snippet layout({ actions, children })}
+-      <AdminPageLayout breadcrumbs={[{ title: data.meta.title }]} {actions}>
+-        {@render children()}
+-      </AdminPageLayout>
+-    {/snippet}
+-  </ImmichBackupsPage>
+-</YuccaContext>
+--- a/web/src/routes/admin/backups/+page.ts
++++ /dev/null
+@@ -1,29 +0,0 @@
+-import { eventManager } from '#lib/managers/event-manager.svelte.ts';
+-import { authenticate } from '#lib/utils/auth.ts';
+-import { getFormatter } from '#lib/utils/i18n.ts';
+-import { getConfig, updateConfig } from '@immich/sdk';
+-import type { PageLoad } from './$types';
+-
+-export const load = (async ({ url }) => {
+-  await authenticate(url, { admin: true });
+-  const $t = await getFormatter();
+-
+-  try {
+-    const config = await getConfig();
+-    if (!config.backup.beta) {
+-      const newConfig = await updateConfig({
+-        adminConfigDto: { ...config, backup: { ...config.backup, beta: true } },
+-      });
+-
+-      eventManager.emit('SystemConfigUpdate', newConfig);
+-    }
+-  } catch {
+-    // no-op
+-  }
+-
+-  return {
+-    meta: {
+-      title: $t('admin.backups'),
+-    },
+-  };
+-}) satisfies PageLoad;
+--- a/web/src/routes/admin/backups/attempts/+page.svelte
++++ /dev/null
+@@ -1,20 +0,0 @@
+-<script lang="ts">
+-  import AdminPageLayout from '#lib/components/layouts/AdminPageLayout.svelte';
+-  import { Route } from '#lib/route.ts';
+-  import { ImmichBackupAttemptsPage, YuccaContext } from '@futo-org/backups-orchestrator-ui';
+-  import { t } from 'svelte-i18n';
+-  import { goto } from '$app/navigation';
+-  import type { PageData } from './$types';
+-
+-  type Props = {
+-    data: PageData;
+-  };
+-
+-  const { data }: Props = $props();
+-</script>
+-
+-<YuccaContext>
+-  <AdminPageLayout breadcrumbs={[{ title: $t('admin.backups'), href: Route.backups() }, { title: data.meta.title }]}>
+-    <ImmichBackupAttemptsPage onUnconfigured={() => goto(Route.backups())} />
+-  </AdminPageLayout>
+-</YuccaContext>
+--- a/web/src/routes/admin/backups/attempts/+page.ts
++++ /dev/null
+@@ -1,14 +0,0 @@
+-import { authenticate } from '#lib/utils/auth.ts';
+-import { getFormatter } from '#lib/utils/i18n.ts';
+-import type { PageLoad } from './$types';
+-
+-export const load = (async ({ url }) => {
+-  await authenticate(url, { admin: true });
+-  const $t = await getFormatter();
+-
+-  return {
+-    meta: {
+-      title: $t('admin.backups_attempts'),
+-    },
+-  };
+-}) satisfies PageLoad;
+--- a/web/src/routes/admin/backups/settings/+page.svelte
++++ /dev/null
+@@ -1,20 +0,0 @@
+-<script lang="ts">
+-  import AdminPageLayout from '#lib/components/layouts/AdminPageLayout.svelte';
+-  import { Route } from '#lib/route.ts';
+-  import { ImmichBackupSettingsPage, YuccaContext } from '@futo-org/backups-orchestrator-ui';
+-  import { t } from 'svelte-i18n';
+-  import { goto } from '$app/navigation';
+-  import type { PageData } from './$types';
+-
+-  type Props = {
+-    data: PageData;
+-  };
+-
+-  const { data }: Props = $props();
+-</script>
+-
+-<YuccaContext>
+-  <AdminPageLayout breadcrumbs={[{ title: $t('admin.backups'), href: Route.backups() }, { title: data.meta.title }]}>
+-    <ImmichBackupSettingsPage onUnconfigured={() => goto(Route.backups())} />
+-  </AdminPageLayout>
+-</YuccaContext>
+--- a/web/src/routes/admin/backups/settings/+page.ts
++++ /dev/null
+@@ -1,14 +0,0 @@
+-import { authenticate } from '#lib/utils/auth.ts';
+-import { getFormatter } from '#lib/utils/i18n.ts';
+-import type { PageLoad } from './$types';
+-
+-export const load = (async ({ url }) => {
+-  await authenticate(url, { admin: true });
+-  const $t = await getFormatter();
+-
+-  return {
+-    meta: {
+-      title: $t('admin.backups_settings'),
+-    },
+-  };
+-}) satisfies PageLoad;
+--- a/web/src/routes/admin/backups/snapshots/+page.svelte
++++ /dev/null
+@@ -1,20 +0,0 @@
+-<script lang="ts">
+-  import AdminPageLayout from '#lib/components/layouts/AdminPageLayout.svelte';
+-  import { Route } from '#lib/route.ts';
+-  import { ImmichSnapshotsPage, YuccaContext } from '@futo-org/backups-orchestrator-ui';
+-  import { t } from 'svelte-i18n';
+-  import { goto } from '$app/navigation';
+-  import type { PageData } from './$types';
+-
+-  type Props = {
+-    data: PageData;
+-  };
+-
+-  const { data }: Props = $props();
+-</script>
+-
+-<YuccaContext>
+-  <AdminPageLayout breadcrumbs={[{ title: $t('admin.backups'), href: Route.backups() }, { title: data.meta.title }]}>
+-    <ImmichSnapshotsPage onUnconfigured={() => goto(Route.backups())} />
+-  </AdminPageLayout>
+-</YuccaContext>
+--- a/web/src/routes/admin/backups/snapshots/+page.ts
++++ /dev/null
+@@ -1,14 +0,0 @@
+-import { authenticate } from '#lib/utils/auth.ts';
+-import { getFormatter } from '#lib/utils/i18n.ts';
+-import type { PageLoad } from './$types';
+-
+-export const load = (async ({ url }) => {
+-  await authenticate(url, { admin: true });
+-  const $t = await getFormatter();
+-
+-  return {
+-    meta: {
+-      title: $t('admin.backups_snapshots'),
+-    },
+-  };
+-}) satisfies PageLoad;
+--- a/web/src/routes/maintenance/+page.svelte
++++ b/web/src/routes/maintenance/+page.svelte
+@@ -4,7 +4,6 @@
+   import FormatMessage from '#lib/elements/FormatMessage.svelte';
+   import { handleSetMaintenanceMode } from '#lib/services/maintenance.service.ts';
+   import { maintenanceStore } from '#lib/stores/maintenance.store.ts';
+-  import { ViewStatusModal, YuccaContext } from '@futo-org/backups-orchestrator-ui';
+   import { MaintenanceAction } from '@immich/sdk';
+   import { Button, Heading, Link, ProgressBar, Scrollable, Text } from '@immich/ui';
+   import { t } from 'svelte-i18n';
+@@ -51,7 +50,6 @@
+   <Button onclick={end}>{$t('maintenance_end')}</Button>
+ {/snippet}
+ 
+-<YuccaContext>
+   <AuthPageLayout
+     withHeader={$status?.action === MaintenanceAction.Start || $status?.action === MaintenanceAction.End}
+     withBackdrop={$status?.action === MaintenanceAction.Start}
+@@ -76,15 +74,6 @@
+             <Text>{$t('maintenance_task_rollback')}</Text>
+           {/if}
+         {/if}
+-      {:else if $status?.action === MaintenanceAction.Rollback && $status.futoBackupsJobId}
+-        <ViewStatusModal
+-          jobId={$status.futoBackupsJobId}
+-          onClose={() => {
+-            if ($status?.error) {
+-              $status.futoBackupsJobId = '';
+-            }
+-          }}
+-        />
+       {:else if $status?.action === MaintenanceAction.Rollback && $status.error}
+         <Heading size="large" color="primary" tag="h1">{$t('maintenance_action_rollback')}</Heading>
+         {@render errorLog()}
+@@ -119,4 +108,3 @@
+       {/if}
+     </div>
+   </AuthPageLayout>
+-</YuccaContext>
+--- a/web/src/routes/maintenance/MaintenanceRestoreFlow.svelte
++++ b/web/src/routes/maintenance/MaintenanceRestoreFlow.svelte
+@@ -1,6 +1,4 @@
+ <script lang="ts">
+-  import { ImmichOnboardingRestoreFlow } from '@futo-org/backups-orchestrator-ui';
+-  import RestoreFlowAutoSelectBackup from './RestoreFlowAutoSelectBackup.svelte';
+   import RestoreFlowDetectInstall from './RestoreFlowDetectInstall.svelte';
+   import RestoreFlowIntro from './RestoreFlowIntro.svelte';
+   import RestoreFlowSelectBackup from './RestoreFlowSelectBackup.svelte';
+@@ -12,34 +10,16 @@
+ 
+   const { end, expectedVersion }: Props = $props();
+ 
+-  let stage: 'overview' | 'futo-backups' | 'detect-install' | 'auto-select-backup' | 'select-backup' = $state(
+-    localStorage.getItem('restoring-futo-backups') ? 'futo-backups' : 'overview',
+-  );
+-
+-  $effect(() => {
+-    if (stage === 'futo-backups') {
+-      localStorage.setItem('restoring-futo-backups', '1');
+-    } else {
+-      localStorage.removeItem('restoring-futo-backups');
+-    }
+-  });
++  let stage: 'overview' | 'detect-install' | 'select-backup' = $state('overview');
+ </script>
+ 
+ {#if stage === 'overview'}
+   <RestoreFlowIntro
+-    flowToFutoBackups={() => (stage = 'futo-backups')}
+     flowToDatabase={() => (stage = 'detect-install')}
+     {end}
+-  />
+-{:else if stage === 'futo-backups'}
+-  <ImmichOnboardingRestoreFlow
+-    onExit={() => (stage = 'overview')}
+-    onFinish={({ databaseRestored }) => (databaseRestored ? end() : (stage = 'auto-select-backup'))}
+   />
+ {:else if stage === 'detect-install'}
+   <RestoreFlowDetectInstall next={() => (stage = 'select-backup')} previous={() => (stage = 'overview')} />
+ {:else if stage === 'select-backup'}
+   <RestoreFlowSelectBackup previous={() => (stage = 'detect-install')} {end} {expectedVersion} />
+-{:else if stage === 'auto-select-backup'}
+-  <RestoreFlowAutoSelectBackup selectAnother={() => (stage = 'select-backup')} {end} {expectedVersion} />
+ {/if}
+--- a/web/src/routes/maintenance/RestoreFlowIntro.svelte
++++ b/web/src/routes/maintenance/RestoreFlowIntro.svelte
+@@ -4,20 +4,16 @@
+   import { t } from 'svelte-i18n';
+ 
+   type Props = {
+-    flowToFutoBackups: () => void;
+     flowToDatabase: () => void;
+     end: () => void;
+   };
+ 
+-  const { flowToFutoBackups, flowToDatabase, end }: Props = $props();
++  const { flowToDatabase, end }: Props = $props();
+ </script>
+ 
+ <Heading size="large" color="primary" tag="h1">{$t('maintenance_restore_source_title')}</Heading>
+ <HStack>
+   <Button onclick={end} variant="ghost">{$t('cancel')}</Button>
+-  <Button onclick={flowToFutoBackups} trailingIcon={mdiArrowRight}
+-    >{$t('maintenance_restore_source_futo_backups')}</Button
+-  >
+   <Button onclick={flowToDatabase} trailingIcon={mdiArrowRight}
+     >{$t('maintenance_restore_source_database_backup')}</Button
+   >
+--- a/web/vite.config.ts
++++ b/web/vite.config.ts
+@@ -156,7 +156,7 @@
+     },
+     server: {
+       deps: {
+-        inline: ['@futo-org/backups-orchestrator-ui', '@material-symbols/svg-400'],
++        inline: ['@material-symbols/svg-400'],
+       },
+     },
+     name: 'web:unit',

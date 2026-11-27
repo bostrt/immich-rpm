@@ -59,6 +59,8 @@ runuser -u immich -- bash -c '
   source /etc/immich/immich.conf
   set +a
   export NODE_ENV=production
+  # Exercise the optional upstream CSP configuration and generated inline hashes.
+  export IMMICH_HELMET_FILE=true
   cd /usr/libexec/immich/server
   exec node dist/main.js
 ' > /tmp/immich-server.log 2>&1 &

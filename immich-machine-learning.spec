@@ -9,8 +9,8 @@
 %global _build_id_links none
 
 Name:           immich-machine-learning
-Version:        3.3.6
-Release:        3%{?dist}
+Version:        3.4.0
+Release:        1%{?dist}
 Summary:        Optional native CPU machine learning service for Immich
 License:        AGPL-3.0-only AND MIT AND Apache-2.0 AND BSD-3-Clause
 URL:            https://immich.app
@@ -130,6 +130,9 @@ PY
 %attr(0750,immich-ml,immich-ml) %dir %{_localstatedir}/cache/immich-machine-learning
 
 %changelog
+* Tue Nov 10 2026 Immich RPM contributors - 3.4.0-1
+- Update to Immich 3.4.0
+
 * Thu Nov 05 2026 Immich RPM contributors - 3.3.6-3
 - Use Fedora's ONNX Runtime on Fedora 45 with Python 3.15
 - Keep ML dependency caches separate by Fedora release and architecture

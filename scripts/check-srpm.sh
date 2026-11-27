@@ -22,7 +22,12 @@ if [[ $engine == *podman ]]; then userns=(--userns=keep-id); fi
   -v "$context:/build:z" -v "$PWD/results:/output:z" -e HOME=/build/home "$image" \
   bash -euo pipefail -c '
     mkdir -p "$HOME" /build/top
-    nvr=$(rpm -qp --qf "%{NAME}-%{VERSION}-%{RELEASE}" /tmp/package.src.rpm)
+    # A source RPM prepared on Fedora 44 can produce a Fedora 45 binary.
+    # Expand its spec in this buildroot instead of reusing the source dist tag.
+    rpm -i --define "_topdir /build/top" /tmp/package.src.rpm
+    specs=(/build/top/SPECS/*.spec)
+    [[ ${#specs[@]} == 1 ]]
+    nvr=$(rpmspec -q --srpm --qf "%{NAME}-%{VERSION}-%{RELEASE}" "${specs[0]}")
     rpmbuild --rebuild /tmp/package.src.rpm --define "_topdir /build/top" \
       --define "_smp_mflags -j2" --define "_smp_build_ncpus 2" 2>&1 | tee "/output/$nvr-rebuild.log"
     cp "/build/top/RPMS/x86_64/$nvr.x86_64.rpm" /output/

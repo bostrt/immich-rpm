@@ -4,7 +4,7 @@
 %global __requires_exclude ^(npm|nodejs)[(]
 
 Name:           immich
-Version:        3.3.6
+Version:        3.4.0
 Release:        1%{?dist}
 Summary:        Native photo and video management server
 License:        AGPL-3.0-only AND MIT AND BSD-3-Clause AND Apache-2.0 AND CC-BY-4.0
@@ -21,8 +21,11 @@ Source8:        use-system-exiftool.py
 Source9:        extism-js-x86_64-linux-v1.7.0.gz
 Source10:       README.md
 Source11:       NOTICE
-Source12:       https://registry.npmjs.org/pnpm/-/pnpm-11.27.1.tgz
+Source12:       https://registry.npmjs.org/pnpm/-/pnpm-12.15.0.tgz
+Source13:       https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.15.0.tgz
 Patch0:         0001-sharp-use-fedora-libvips.patch
+Patch1:         0002-disable-futo-backups.patch
+Patch2:         0003-use-fedora-postgresql-tools.patch
 ExclusiveArch:  x86_64
 BuildRequires:  nodejs24-devel nodejs24-npm gcc-c++ make python3 vips-devel
 BuildRequires:  systemd-rpm-macros perl-Image-ExifTool binaryen
@@ -37,6 +40,7 @@ Requires:       perl-Image-ExifTool ImageMagick
 # Both Fedora ffmpeg-free and RPM Fusion ffmpeg provide these commands.
 Requires:       /usr/bin/ffmpeg /usr/bin/ffprobe
 Requires:       postgresql postgresql-server postgresql-contrib pgvector >= 0.7
+Requires:       gzip
 Requires:       valkey
 Requires:       util-linux systemd
 Requires(pre):  systemd
@@ -53,6 +57,8 @@ the upstream lockfile. Machine learning is a separate service.
 %prep
 %setup -q
 %patch -P 0 -p1
+%patch -P 1 -p1
+%patch -P 2 -p1
 tar -xzf %{SOURCE1}
 tar -xzf %{SOURCE2}
 mkdir -p rpm-tools/pnpm-package
@@ -60,6 +66,8 @@ gzip -dc %{SOURCE9} > rpm-tools/extism-js
 chmod 755 rpm-tools/extism-js
 # Ship the exact package manager with the SRPM. COPR does not use Containerfile.
 tar -xzf %{SOURCE12} -C rpm-tools/pnpm-package --strip-components=1
+tar -xOf %{SOURCE13} package/pnpm > rpm-tools/pnpm-package/pnpm-native
+chmod 755 rpm-tools/pnpm-package/pnpm-native
 chmod 755 rpm-tools/pnpm-package/bin/pnpm.mjs
 ln -s pnpm-package/bin/pnpm.mjs rpm-tools/pnpm
 cp %{SOURCE10} README.fedora.md
@@ -111,10 +119,12 @@ rm -rf %{buildroot}%{_libexecdir}/immich/server/bin
 
 %check
 cd server-pruned
+node --input-type=module -e 'import {readdirSync} from "node:fs"; if (readdirSync("node_modules/.pnpm").some(name => name.startsWith("@futo-org+"))) throw new Error("Excluded FUTO dependencies in RPM payload");'
 node --input-type=module -e 'import sharp from "sharp"; if (sharp.versions.vips !== "8.18.3") console.log(sharp.versions); await sharp({create:{width:2,height:2,channels:3,background:"red"}}).jpeg().toBuffer();'
 node --input-type=module -e 'import bcrypt from "bcrypt"; if (!await bcrypt.compare("test", await bcrypt.hash("test", 4))) process.exit(1);'
 node --input-type=module -e 'import {exiftool} from "exiftool-vendored"; console.log(await exiftool.version()); await exiftool.end();'
 test -s ../web/build/index.html
+test -s ../web/build/.csp.json
 test -s ../packages/plugin-core/dist/plugin.wasm
 
 %pre
@@ -147,6 +157,12 @@ test -s ../packages/plugin-core/dist/plugin.wasm
 %attr(0750,immich,immich) %dir %{_localstatedir}/cache/immich
 
 %changelog
+* Tue Nov 10 2026 Immich RPM contributors - 3.4.0-1
+- Update to Immich 3.4.0 and pnpm 12.15.0
+- Refresh the Fedora libvips compatibility patch
+- Exclude the Source First licensed FUTO Backups beta integration for COPR
+- Use Fedora PostgreSQL tools for database backup and restore
+
 * Wed Nov 04 2026 Immich RPM contributors - 3.3.6-1
 - Update to Immich 3.3.6
 
