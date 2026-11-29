@@ -61,6 +61,8 @@ runuser -u immich -- bash -c '
   export NODE_ENV=production
   # Exercise the optional upstream CSP configuration and generated inline hashes.
   export IMMICH_HELMET_FILE=true
+  # Exercise the Prometheus listeners fixed in 3.4.2 on the configured host.
+  export IMMICH_TELEMETRY_INCLUDE=all
   cd /usr/libexec/immich/server
   exec node dist/main.js
 ' > /tmp/immich-server.log 2>&1 &

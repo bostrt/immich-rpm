@@ -6,7 +6,7 @@ and optional machine learning service as native RPMs managed by systemd.
 Podman and Docker are not needed to run them.
 
 These are personal deployment packages, maintained independently of Fedora and
-upstream Immich. The packaged upstream version is **Immich 3.4.1**.
+upstream Immich. The packaged upstream version is **Immich 3.4.2**.
 
 | Package | Includes | Supported COPR targets |
 | --- | --- | --- |

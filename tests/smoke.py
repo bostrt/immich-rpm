@@ -1,5 +1,7 @@
 """End-to-end test against the RPMs in a disposable container."""
+import base64
 import gzip
+import hashlib
 import json
 import os
 import subprocess
@@ -49,7 +51,14 @@ with urllib.request.urlopen(BASE + '/', timeout=30) as response:
     csp = response.headers['Content-Security-Policy']
 assert manifest['script-src'] and csp
 assert all(value in csp for values in manifest.values() for value in values)
-print('PASS: web UI inline CSP hashes are packaged and served', flush=True)
+# 3.4.2 also hashes styles from media-player shadow DOM and the PIN input.
+empty_style_hash = "'sha256-" + base64.b64encode(hashlib.sha256(b'').digest()).decode() + "'"
+assert empty_style_hash in manifest['style-src']
+assert any(value != empty_style_hash for value in manifest['style-src'])
+print('PASS: web UI inline and component CSP hashes are packaged and served', flush=True)
+for port in (8081, 8082):
+    metrics = wait_for(f'Prometheus listener on port {port}', lambda: request(f'http://127.0.0.1:{port}/metrics'))
+    assert b'# HELP ' in metrics and b'# TYPE ' in metrics
 assert request('/api/server/features')['backups'] is False
 expected_version = subprocess.check_output(["rpm", "-q", "--qf", "%{VERSION}", "immich"], text=True).split(".")
 actual_version = request("/api/server/version")
