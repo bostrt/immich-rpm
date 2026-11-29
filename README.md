@@ -6,7 +6,7 @@ and optional machine learning service as native RPMs managed by systemd.
 Podman and Docker are not needed to run them.
 
 These are personal deployment packages, maintained independently of Fedora and
-upstream Immich. The packaged upstream version is **Immich 3.4.0**.
+upstream Immich. The packaged upstream version is **Immich 3.4.1**.
 
 | Package | Includes | Supported COPR targets |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Fedora 43 is not supported. Fedora 45 machine learning uses Fedora's ONNX
 Runtime package with Python 3.15; Fedora 44 retains a private ONNX Runtime
 environment with Python 3.14.
 
-The 3.4.0 RPM excludes the new FUTO Backups beta integration because its
+The RPM excludes the FUTO Backups beta integration because its
 dependencies use a noncommercial license. Existing database backup and restore
 features remain available.
 

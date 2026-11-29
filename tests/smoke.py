@@ -100,6 +100,26 @@ assert detail["exifImageWidth"] == 128
 assert detail["exifImageHeight"] == 128
 print("PASS: metadata dimensions", flush=True)
 
+# Exercise the shared-link cover query and queue filters fixed in 3.4.1.
+shared = request('/api/shared-links', {'type': 'INDIVIDUAL', 'assetIds': [asset_id]}, token=token)
+listed = next(link for link in request('/api/shared-links', token=token) if link['id'] == shared['id'])
+assert [asset['id'] for asset in listed['assets']] == [asset_id]
+public = request('/api/shared-links/me?key=' + shared['key'])
+assert public['id'] == shared['id']
+assert [asset['id'] for asset in public['assets']] == [asset_id]
+assert request(f"/api/assets/{asset_id}/thumbnail?key={shared['key']}")
+print('PASS: shared-link cover, public metadata and thumbnail access', flush=True)
+
+for query in ('status=failed', 'status=failed&status=completed', 'status=failed,completed'):
+    assert isinstance(request('/api/queues/thumbnailGeneration/jobs?' + query, token=token), list)
+try:
+    request('/api/queues/thumbnailGeneration/jobs?status=failed,invalid', token=token)
+except urllib.error.HTTPError as error:
+    assert error.code == 400
+else:
+    raise AssertionError('Invalid job-status filter was accepted')
+print('PASS: single, repeated and comma-separated job-status filters', flush=True)
+
 # The COPR build excludes FUTO Backups but keeps PostgreSQL backup support.
 request('/api/jobs', {'name': 'backup-database'}, token=token)
 backups = wait_for('database backup job', lambda: request('/api/admin/database-backups', token=token)['backups'])

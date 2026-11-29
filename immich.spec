@@ -4,7 +4,7 @@
 %global __requires_exclude ^(npm|nodejs)[(]
 
 Name:           immich
-Version:        3.4.0
+Version:        3.4.1
 Release:        1%{?dist}
 Summary:        Native photo and video management server
 License:        AGPL-3.0-only AND MIT AND BSD-3-Clause AND Apache-2.0 AND CC-BY-4.0
@@ -157,6 +157,10 @@ test -s ../packages/plugin-core/dist/plugin.wasm
 %attr(0750,immich,immich) %dir %{_localstatedir}/cache/immich
 
 %changelog
+* Fri Nov 27 2026 Immich RPM contributors - 3.4.1-1
+- Update to Immich 3.4.1 with shared-link, job query and HEIF fixes
+- Refresh the FUTO Backups exclusion patch for upstream 1.16.0 dependencies
+
 * Tue Nov 10 2026 Immich RPM contributors - 3.4.0-1
 - Update to Immich 3.4.0 and pnpm 12.15.0
 - Refresh the Fedora libvips compatibility patch

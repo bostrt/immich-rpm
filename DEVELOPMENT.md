@@ -5,13 +5,13 @@ publication. For installation and day-to-day administration, see the
 [user guide](README.md).
 
 Commands below run from the repository root. Examples use the current specs:
-Immich server `3.4.0-1` and machine learning `3.4.0-1`.
+Immich server `3.4.1-1` and machine learning `3.4.1-1`.
 
 - [Build locally](#build-without-installing-build-tools-on-the-host)
 - [Install local RPMs](#install-locally-built-rpms)
 - [Prepare and check source RPMs](#prepare-source-rpms-for-copr)
 - [Run smoke tests](#test-in-a-disposable-container)
-- [Prepare the 3.4.0-1 release](#prepare-the-340-1-release)
+- [Prepare the 3.4.1-1 release](#prepare-the-341-1-release)
 - [Publish server releases](#publish-releases-through-git-tags)
 - [Publish machine learning releases](#optional-ml-publication)
 - [Understand dependency choices](#dependency-choices-and-limits)
@@ -65,9 +65,9 @@ preparer's private registry-metadata cache; store integrity checks remain enable
 Use explicit filenames so you install the intended release:
 
 ```bash
-sudo dnf install ./results/immich-3.4.0-1.fc44.x86_64.rpm
+sudo dnf install ./results/immich-3.4.1-1.fc44.x86_64.rpm
 # Optional:
-sudo dnf install ./results/immich-machine-learning-3.4.0-1.fc44.x86_64.rpm
+sudo dnf install ./results/immich-machine-learning-3.4.1-1.fc44.x86_64.rpm
 ```
 
 Then follow the [database and service setup](README.md#initialize-the-database)
@@ -81,14 +81,14 @@ in the user guide. Building or testing RPMs does not install them on your host.
 
 This downloads/prepares dependencies and runs `rpmbuild -bs` inside Podman;
 it does not compile the server or install build tools on the host. It produces
-`results/SRPMS/immich-3.4.0-1.fc44.src.rpm`. The SRPM contains everything needed
+`results/SRPMS/immich-3.4.1-1.fc44.src.rpm`. The SRPM contains everything needed
 for an offline RPM build. COPR uses its own Mock buildroot and the spec's
 `BuildRequires`, not this repository's Containerfile.
 
 Verify the SRPM locally before uploading:
 
 ```bash
-./scripts/check-srpm.sh results/SRPMS/immich-3.4.0-1.fc44.src.rpm
+./scripts/check-srpm.sh results/SRPMS/immich-3.4.1-1.fc44.src.rpm
 ```
 
 The checker defaults to Fedora 44; set `FEDORA_VERSION=45` when checking a
@@ -106,7 +106,7 @@ With your COPR credentials configured, the manual submission commands are:
 # Once, for a new project:
 copr-cli create immich --chroot fedora-44-x86_64 --chroot fedora-45-x86_64 --enable-net off
 # Upload this source RPM, not the bare spec or a prebuilt binary RPM:
-copr-cli build immich results/SRPMS/immich-3.4.0-1.fc44.src.rpm \
+copr-cli build immich results/SRPMS/immich-3.4.1-1.fc44.src.rpm \
   --chroot fedora-44-x86_64 --chroot fedora-45-x86_64 --enable-net off
 ```
 
@@ -118,28 +118,29 @@ projects, upload sources, or publish packages. Only x86_64 is supported.
 After building both packages, select the exact RPMs to test:
 
 ```bash
-./scripts/test.sh results/immich-3.4.0-1.fc44.x86_64.rpm \
-  results/immich-machine-learning-3.4.0-1.fc44.x86_64.rpm
+./scripts/test.sh results/immich-3.4.1-1.fc44.x86_64.rpm \
+  results/immich-machine-learning-3.4.1-1.fc44.x86_64.rpm
 ```
 
 The test defaults to a clean Fedora 44 container; set `FEDORA_VERSION=45`
 when testing Fedora 45 RPMs. It installs the packages, initializes a fresh
 PostgreSQL cluster, runs database setup twice, starts the services' executables
 as their service users, and checks the UI/API, administrator login, photo upload,
-thumbnail generation, metadata extraction, database backup creation/download,
-the optional CSP headers and inline hashes, ML health, ONNX telemetry disabled
+thumbnail generation, metadata extraction, shared links, job-status filters,
+database backup creation/download, the optional CSP headers and inline hashes,
+ML health, ONNX telemetry disabled
 by default, and a small ONNX CPU inference. It also verifies unit syntax, RPM
 file integrity, and native library linkage. Logs go to `results/`.
 This does not test a booted systemd host, SELinux policy for runtime services,
 every media format, downloaded model inference, or GPU acceleration.
 
 For a server-only COPR build, use
-`./scripts/test.sh --server-only results/immich-3.4.0-1.fc44.x86_64.rpm`.
+`./scripts/test.sh --server-only results/immich-3.4.1-1.fc44.x86_64.rpm`.
 To additionally test installation with RPM Fusion FFmpeg already installed:
 
 ```bash
 IMMICH_TEST_FFMPEG=rpmfusion ./scripts/test.sh --server-only \
-  results/immich-3.4.0-1.fc44.x86_64.rpm
+  results/immich-3.4.1-1.fc44.x86_64.rpm
 ```
 
 This explicitly enables RPM Fusion only inside the disposable test container,
@@ -156,18 +157,19 @@ The initial Fedora 44 build passed these checks. The dependency-cache rebuild
 was also verified in a container with networking disabled. Detailed service logs
 and the test result are included in `results/` after running the test.
 
-The `3.4.0-1` server passed offline SRPM rebuilds and clean container smoke tests
+The `3.4.1-1` server passed offline SRPM rebuilds and clean container smoke tests
 on Fedora 44 and 45. These included CSP headers, upload and image processing,
-and creation/download of a valid PostgreSQL backup with FUTO Backups excluded.
-The recorded runs are in `results/server-fc44/` and `results/server-fc45/`.
+shared-link covers and public thumbnails, job-status filters, and creation/download
+of a valid PostgreSQL backup with FUTO Backups excluded. The recorded runs are in
+`results/3.4.1-1/server-fc44/` and `results/3.4.1-1/server-fc45/`.
 
 For ML-only validation, run:
 
 ```bash
-FEDORA_VERSION=45 ./scripts/test-ml.sh results/immich-machine-learning-3.4.0-1.fc45.x86_64.rpm
+FEDORA_VERSION=45 ./scripts/test-ml.sh results/immich-machine-learning-3.4.1-1.fc45.x86_64.rpm
 # Also download and run real CLIP, face and OCR models (requires network access):
 FEDORA_VERSION=45 IMMICH_TEST_MODELS=1 ./scripts/test-ml.sh \
-  results/immich-machine-learning-3.4.0-1.fc45.x86_64.rpm
+  results/immich-machine-learning-3.4.1-1.fc45.x86_64.rpm
 ```
 
 This checks the package in a clean container, including system/private Python
@@ -178,16 +180,26 @@ they validate execution, not recognition accuracy. Logs go to `results/ml-fc45/`
 (or `results/ml-fc44/`). These tests do not boot systemd or validate host SELinux
 policy or GPU acceleration.
 
-## Prepare the 3.4.0-1 release
+## Prepare the 3.4.1-1 release
 
-Both specs target `3.4.0-1`. The release review on 2026-11-27 verified source
-checksums, clean application of all three server patches, and agreement between
-the workspace sources and all three prepared SRPMs. The four binary RPMs and
-three SRPMs passed checksum and RPM digest checks. Existing logs record passing
-offline rebuilds and container smoke tests on Fedora 44 and 45; those runs are
-described above and under [optional ML publication](#optional-ml-publication).
-An in-place server upgrade from 3.3.6 and real recognition models on 3.4.0 have
-not been validated by these runs.
+Both specs target `3.4.1-1`. [Upstream 3.4.1](https://github.com/immich-app/immich/releases/tag/v3.4.1)
+fixes shared-link performance, job-status filters, HEIF MIME detection, metrics
+binding, and several web UI issues. The Fedora patches still pin Sharp for
+system libvips, use Fedora PostgreSQL tools, and exclude FUTO Backups. The FUTO
+patch now applies to upstream's 1.16.0 dependencies. After that exclusion, the
+packaged JavaScript lockfile is identical to 3.4.0's. ML code and dependencies
+are also unchanged apart from the release version.
+
+All four `3.4.1-1` binary RPMs passed unprivileged offline SRPM rebuilds and
+clean container installation/runtime checks on Fedora 44 and 45. The server
+checks include shared-link covers and public thumbnail access, single, repeated,
+and comma-separated job-status filters, and rejection of invalid filters. ML
+passed nine image-processing checks, service startup and ONNX CPU inference.
+The three SRPMs' specs, patches and packaging files match the workspace; source
+checksums and all seven RPM digests passed. Release-specific logs and the
+artifact checksum manifest are in `results/3.4.1-1/`. These runs do not validate
+in-place upgrades, downloaded recognition models, a booted systemd host, SELinux
+runtime policy, or GPU acceleration.
 
 Before committing the release, run:
 
@@ -197,18 +209,19 @@ bash tests/release-tags.sh
 git status --short
 ```
 
-Include the new patches and COPR tag-check script in the commit. The tag tests
-cover a server and ML release on the same commit, mismatched tags, and untagged
-development builds. The server check accepts a commit containing its matching
-release tag even when a newer ML tag also points to that commit.
+Include the updated specs, source checksum, patch, configuration, smoke tests,
+and documentation in the commit. The tag tests cover a server and ML release
+on the same commit, mismatched tags, and untagged development builds. The server
+check accepts a commit containing its matching release tag even when a newer
+ML tag also points to that commit.
 
 After committing the reviewed changes on `main`, publish both packages with:
 
 ```bash
 git push origin main
-git tag -a immich-3.4.0-1 -m 'Immich 3.4.0 packaging release 1'
-git tag -a immich-machine-learning-3.4.0-1 -m 'Immich ML 3.4.0 packaging release 1'
-git push origin immich-3.4.0-1 immich-machine-learning-3.4.0-1
+git tag -a immich-3.4.1-1 -m 'Immich 3.4.1 packaging release 1'
+git tag -a immich-machine-learning-3.4.1-1 -m 'Immich ML 3.4.1 packaging release 1'
+git push origin immich-3.4.1-1 immich-machine-learning-3.4.1-1
 ```
 
 Pushing these tags publishes through the server COPR webhook and the ML GitHub
@@ -245,7 +258,7 @@ release on Fedora 43 before advertising support. New Fedora releases are not
 added automatically.
 
 Pushing a new tag named `immich-VERSION-RELEASE` starts a build of that tagged
-commit. For example, `immich-3.4.0-1` matches `Version: 3.4.0` and
+commit. For example, `immich-3.4.1-1` matches `Version: 3.4.1` and
 `Release: 1%{?dist}` in `immich.spec`. The source target rejects tagged commits
 without the matching server tag. A tag does not update the spec or source
 checksums for you.
@@ -259,8 +272,8 @@ For the next packaging revision of the same upstream release:
 
    ```bash
    git push origin main
-   git tag -a immich-3.4.0-2 -m 'Immich 3.4.0 packaging release 2'
-   git push origin immich-3.4.0-2
+   git tag -a immich-3.4.1-2 -m 'Immich 3.4.1 packaging release 2'
+   git push origin immich-3.4.1-2
    ```
 
 3. Follow the build on COPR. A successful build publishes the RPM to its
@@ -290,7 +303,7 @@ the COPR webhook credential. See the
 ## Optional ML publication
 
 The optional ML SRPM can be prepared with `--srpm-only --ml-only` and checked
-with `check-srpm.sh`. Release `3.4.0-1` supports local builds for Fedora 44 and
+with `check-srpm.sh`. Release `3.4.1-1` supports local builds for Fedora 44 and
 45. Both use Fedora's OpenCV and NumPy, excluding their wheels from the private
 runtime. The OpenCV wheel and its private FFmpeg/OpenSSL libraries are also
 excluded from the source cache. Fedora 45 additionally uses the system
@@ -304,11 +317,12 @@ Cargo and CMake; Fedora 44 uses its upstream wheel.
 ML build containers default to two CPUs (`ML_BUILD_CPUS=2`) to limit JPEG XL's
 CMake parallelism as well as the Cargo builds.
 
-Release `3.4.0-1` passed clean, unprivileged offline SRPM rebuilds on both
+Release `3.4.1-1` passed clean, unprivileged offline SRPM rebuilds on both
 Fedora 44 and 45, container installation, native linkage, service startup,
 ONNX CPU inference, and nine image-processing checks including a lossless JPEG
 XL round trip. Fedora 44 uses ONNX Runtime 1.31.0; Fedora 45 uses system ONNX
-Runtime 1.26.0. These checks did not download or run recognition models.
+Runtime 1.26.0. Logs are in `results/3.4.1-1/ml-fc44/` and
+`results/3.4.1-1/ml-fc45/`. These checks did not download or run recognition models.
 
 The Fedora 45 release `3.3.6-3` passed clean container installation, package
 integrity and native library linkage checks, eight OpenCV/image-processing
@@ -358,8 +372,8 @@ For each ML release, update `Version` or `Release` and its changelog, build and
 test the affected targets, commit and push `main`, then push the matching tag:
 
 ```bash
-git tag -a immich-machine-learning-3.4.0-1 -m 'Immich ML 3.4.0 packaging release 1'
-git push origin immich-machine-learning-3.4.0-1
+git tag -a immich-machine-learning-3.4.1-1 -m 'Immich ML 3.4.1 packaging release 1'
+git push origin immich-machine-learning-3.4.1-1
 ```
 
 Use a new release number for changes after publication. The workflow can also
@@ -382,13 +396,13 @@ separately:
 
 ```bash
 FEDORA_VERSION=44 ./scripts/build.sh --srpm-only --ml-only
-FEDORA_VERSION=44 ./scripts/check-srpm.sh results/SRPMS/immich-machine-learning-3.4.0-1.fc44.src.rpm
+FEDORA_VERSION=44 ./scripts/check-srpm.sh results/SRPMS/immich-machine-learning-3.4.1-1.fc44.src.rpm
 FEDORA_VERSION=45 ./scripts/build.sh --srpm-only --ml-only
-FEDORA_VERSION=45 ./scripts/check-srpm.sh results/SRPMS/immich-machine-learning-3.4.0-1.fc45.src.rpm
+FEDORA_VERSION=45 ./scripts/check-srpm.sh results/SRPMS/immich-machine-learning-3.4.1-1.fc45.src.rpm
 
-copr-cli build bostrt/immich results/SRPMS/immich-machine-learning-3.4.0-1.fc44.src.rpm \
+copr-cli build bostrt/immich results/SRPMS/immich-machine-learning-3.4.1-1.fc44.src.rpm \
   --chroot fedora-44-x86_64 --enable-net off
-copr-cli build bostrt/immich results/SRPMS/immich-machine-learning-3.4.0-1.fc45.src.rpm \
+copr-cli build bostrt/immich results/SRPMS/immich-machine-learning-3.4.1-1.fc45.src.rpm \
   --chroot fedora-45-x86_64 --enable-net off
 ```
 
@@ -412,7 +426,7 @@ still apply to all uploaded sources and binaries, including bundled dependencies
 | Application JavaScript | Private modules from the upstream lockfile, with the Sharp pin below |
 | Python ML stack | Private CPU environment from upstream `uv.lock`, except system OpenCV/NumPy and Fedora 45 ONNX Runtime |
 
-Immich 3.4.0 supports `DB_VECTOR_EXTENSION=pgvector`, avoiding a separate
+Immich 3.4.1 supports `DB_VECTOR_EXTENSION=pgvector`, avoiding a separate
 VectorChord build. This selects pgvector indexes; it does not use VectorChord's
 indexing implementation. Never point these defaults at an existing VectorChord
 database without following upstream migration guidance.
@@ -424,7 +438,7 @@ executable and prebuilt bcrypt binaries are removed from the runtime package.
 
 The second patch excludes the new FUTO Backups beta integration, including its
 server module, web routes and npm dependencies. Those dependencies use the
-noncommercial [Source First License](https://github.com/futo-org/backups/blob/v1.14.0/LICENSE),
+noncommercial [Source First License](https://github.com/futo-org/backups/blob/v1.16.0/LICENSE),
 which does not meet COPR's Fedora-license requirement. Existing PostgreSQL
 database backup and restore support remains available. The server reports the
 FUTO Backups feature as unavailable even if an old configuration enables it.
@@ -444,7 +458,7 @@ additional library dependencies.
 The pinned `immich-model` library declares Python `<3.14`. The builder uses uv,
 which ignores dependency Python upper bounds; installing successfully is not an
 upstream compatibility guarantee. This release was tested with the default
-Fedora Python runtimes; the container checks are described above. Immich 3.4.0
+Fedora Python runtimes; the container checks are described above. Immich 3.4.1
 disables ONNX Runtime telemetry by default. The RPM does not install CUDA,
 ROCm, or OpenVINO runtimes.
 
@@ -487,4 +501,4 @@ Keep that file focused on users; packaging details belong in this guide.
 
 Upstream references: [quick start](https://docs.immich.app/overview/quick-start/),
 [environment variables](https://docs.immich.app/install/environment-variables/),
-and [the packaged source release](https://github.com/immich-app/immich/tree/v3.4.0).
+and [the packaged source release](https://github.com/immich-app/immich/tree/v3.4.1).
