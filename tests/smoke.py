@@ -109,6 +109,43 @@ assert detail["exifImageWidth"] == 128
 assert detail["exifImageHeight"] == 128
 print("PASS: metadata dimensions", flush=True)
 
+# Exercise 3.4.3's JSON-group filtering with the installed application and
+# Fedora ExifTool. A renamed JPEG selects the separate video read-args path,
+# matching upstream's regression test without requiring a video encoder.
+subprocess.run([
+    "runuser", "-u", "immich", "--", "node", "--input-type=module", "-e", r'''
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { copyFile, mkdtemp, rename, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { LoggingRepository } from './dist/repositories/logging.repository.js';
+import { MetadataRepository } from './dist/repositories/metadata.repository.js';
+
+const directory = await mkdtemp(join(tmpdir(), 'immich-metadata-smoke-'));
+const metadata = new MetadataRepository(LoggingRepository.create());
+try {
+    for (const filename of ['photo.jpg', 'video.mp4']) {
+        const source = join(directory, 'source.jpg');
+        const file = join(directory, filename);
+        await copyFile('/tmp/fixture.jpg', source);
+        await metadata.writeTags(source, { XiaomiSettings: '{"Hdr":"on"}' });
+        await rename(source, file);
+        const [unfiltered] = JSON.parse(execFileSync('/usr/bin/exiftool', ['-json', file], { encoding: 'utf8' }));
+        assert.equal(unfiltered.Hdr, 'on', 'fixture must contain readable embedded JSON');
+        const tags = await metadata.readTags(file);
+        assert.equal(tags.ImageWidth, 128, 'normal metadata must still be read');
+        assert.equal(tags.ImageHeight, 128);
+        assert.equal(Object.hasOwn(tags, 'Hdr'), false, 'embedded JSON must be ignored');
+    }
+} finally {
+    await metadata.teardown();
+    await rm(directory, { recursive: true, force: true });
+}
+''',
+], check=True, cwd="/usr/libexec/immich/server", timeout=120)
+print("PASS: embedded JSON metadata ignored for photo and video paths", flush=True)
+
 # Exercise the shared-link cover query and queue filters fixed in 3.4.1.
 shared = request('/api/shared-links', {'type': 'INDIVIDUAL', 'assetIds': [asset_id]}, token=token)
 listed = next(link for link in request('/api/shared-links', token=token) if link['id'] == shared['id'])

@@ -9,7 +9,7 @@
 %global _build_id_links none
 
 Name:           immich-machine-learning
-Version:        3.4.2
+Version:        3.4.3
 Release:        1%{?dist}
 Summary:        Optional native CPU machine learning service for Immich
 License:        AGPL-3.0-only AND MIT AND Apache-2.0 AND BSD-3-Clause
@@ -130,6 +130,9 @@ PY
 %attr(0750,immich-ml,immich-ml) %dir %{_localstatedir}/cache/immich-machine-learning
 
 %changelog
+* Wed Dec 16 2026 Immich RPM contributors - 3.4.3-1
+- Update to Immich 3.4.3; upstream ML code and dependencies are unchanged
+
 * Sat Nov 28 2026 Immich RPM contributors - 3.4.2-1
 - Update to Immich 3.4.2; upstream ML code and dependencies are unchanged
 
